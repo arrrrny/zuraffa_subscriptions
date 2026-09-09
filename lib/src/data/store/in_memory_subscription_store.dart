@@ -17,18 +17,20 @@ class InMemorySubscriptionStore implements SubscriptionStorePort {
   /// Purchases finished via [finishPurchase].
   final List<String> finished = [];
 
+  /// The outcome every purchase falls back to once scripted outcome is
+  /// consumed — one literal so the fallback and the reset stay identical.
+  static const StorePurchase unscriptedOutcome = StorePurchase(
+    transactionId: 'txn-default',
+    productId: '',
+    state: PurchaseState.purchased,
+    purchasedAt: 0,
+  );
+
   InMemorySubscriptionStore({
     List<Product> products = const [],
     StorePurchase? initialOutcome,
   }) : catalog = {for (final product in products) product.storeId: product},
-       nextOutcome =
-           initialOutcome ??
-           const StorePurchase(
-             transactionId: 'txn-default',
-             productId: '',
-             state: PurchaseState.purchased,
-             purchasedAt: 0,
-           );
+       nextOutcome = initialOutcome ?? unscriptedOutcome;
 
   /// Scripting: the next purchase resolves with [purchase].
   void setNextPurchase(StorePurchase purchase) {
@@ -59,12 +61,7 @@ class InMemorySubscriptionStore implements SubscriptionStorePort {
       throw SubscriptionException.productUnavailable(request.productId);
     }
     final outcome = nextOutcome;
-    nextOutcome = const StorePurchase(
-      transactionId: 'txn-default',
-      productId: '',
-      state: PurchaseState.purchased,
-      purchasedAt: 0,
-    );
+    nextOutcome = unscriptedOutcome;
     if (outcome is SubscriptionException) {
       throw outcome;
     }

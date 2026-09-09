@@ -1,0 +1,2168 @@
+{
+  "schema": 1,
+  "feature": "001-subscription-port",
+  "entries": [
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "reset",
+      "started_at": "2026-09-09T18:25:26.137091Z",
+      "finished_at": "2026-09-09T18:25:26.137091Z",
+      "gate_state": "not_assessed",
+      "receipts": [],
+      "violations": [],
+      "refs": {
+        "engine_receipt": null,
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "reset",
+      "behaviors": [
+        "U1"
+      ],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T18:48:40.184573Z",
+      "finished_at": "2026-09-09T18:49:05.311297Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U1:make",
+        "step_error=U1:make outcome=subject-drift exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stale-artifacts",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 1,
+        "red": 0,
+        "green": 0,
+        "done": 10
+      },
+      "stopped_at": "U1:make",
+      "error": {
+        "behavior": "U1",
+        "step": "make",
+        "outcome": "subject-drift",
+        "exit_code": 1,
+        "command": "/Users/arrrrny/.local/bin/zfa tdd make U1 --feature 001-subscription-port --project /Users/arrrrny/Developer/zuraffa_subscriptions --suite-baseline /Users/arrrrny/Developer/zuraffa_subscriptions/specs/001-subscription-port/tdd/run-baseline.json",
+        "output": "zfa tdd make: behavior U1\n   feature: 001-subscription-port\n   test: /Users/arrrrny/Developer/zuraffa_subscriptions/test/tdd/001-subscription-port/u1_test.dart\nzfa tdd make: behavior \"U1\" — the target test already passes, but the subject file at /Users/arrrrny/Developer/zuraffa_subscriptions/lib/tdd/001-subscription-port/u1_subject.dart no longer matches the shape the certified green evidence captured (issue #1036): a skip here would certify green on a subject the red evidence never exercised — the born-green placeholder class.\n   certified green evidence subject-hash: 7617ddaa3628a9667343e87dea11e8388a27c71af560b9ca05d6b7a4ff72f5ac\n   current subject-hash: 333c34aa13f78d40977e0a619be8e98ed55775d9040a63b7d8a6114f5a38a6aa\n--> fix: restore the subject to its certified shape (git checkout /Users/arrrrny/Developer/zuraffa_subscriptions/lib/tdd/001-subscription-port/u1_subject.dart), or — when the subject was hand-implemented and the passing test genuinely exercises it — re-certify the transition with `zfa tdd verify-red U1 --re-certify` (issue #1162), then re-run make.\nmake: behavior=U1 outcome=subject-drift feature=001-subscription-port"
+      }
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T18:48:40.181797Z",
+      "finished_at": "2026-09-09T18:49:05.313541Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U1:make",
+        "engine lane result=stale-artifacts — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stale-artifacts",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T18:51:05.097291Z",
+      "finished_at": "2026-09-09T18:51:17.273176Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U1:make",
+        "step_error=U1:make outcome=subject-drift exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stale-artifacts",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 1,
+        "red": 0,
+        "green": 0,
+        "done": 10
+      },
+      "stopped_at": "U1:make",
+      "error": {
+        "behavior": "U1",
+        "step": "make",
+        "outcome": "subject-drift",
+        "exit_code": 1,
+        "command": "/Users/arrrrny/.local/bin/zfa tdd make U1 --feature 001-subscription-port --project /Users/arrrrny/Developer/zuraffa_subscriptions --suite-baseline /Users/arrrrny/Developer/zuraffa_subscriptions/specs/001-subscription-port/tdd/run-baseline.json",
+        "output": "zfa tdd make: behavior U1\n   feature: 001-subscription-port\n   test: /Users/arrrrny/Developer/zuraffa_subscriptions/test/tdd/001-subscription-port/u1_test.dart\nzfa tdd make: behavior \"U1\" — the target test already passes, but the subject file at /Users/arrrrny/Developer/zuraffa_subscriptions/lib/tdd/001-subscription-port/u1_subject.dart no longer matches the shape the certified green evidence captured (issue #1036): a skip here would certify green on a subject the red evidence never exercised — the born-green placeholder class.\n   certified green evidence subject-hash: 7617ddaa3628a9667343e87dea11e8388a27c71af560b9ca05d6b7a4ff72f5ac\n   current subject-hash: 333c34aa13f78d40977e0a619be8e98ed55775d9040a63b7d8a6114f5a38a6aa\n--> fix: restore the subject to its certified shape (git checkout /Users/arrrrny/Developer/zuraffa_subscriptions/lib/tdd/001-subscription-port/u1_subject.dart), or — when the subject was hand-implemented and the passing test genuinely exercises it — re-certify the transition with `zfa tdd verify-red U1 --re-certify` (issue #1162), then re-run make.\nmake: behavior=U1 outcome=subject-drift feature=001-subscription-port"
+      }
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T18:51:05.091561Z",
+      "finished_at": "2026-09-09T18:51:17.274961Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U1:make",
+        "engine lane result=stale-artifacts — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stale-artifacts",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "reset",
+      "started_at": "2026-09-09T18:52:45.253013Z",
+      "finished_at": "2026-09-09T18:52:45.253013Z",
+      "gate_state": "not_assessed",
+      "receipts": [],
+      "violations": [],
+      "refs": {
+        "engine_receipt": null,
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "reset",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T18:52:49.377594Z",
+      "finished_at": "2026-09-09T18:52:56.754521Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U1:hand",
+        "hand-step=U1:hand — replace _arg0() in test/tdd/001-subscription-port/u1_test.dart with a representative List<String> — then re-run zfa tdd make U1 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 10,
+        "red": 1,
+        "green": 0,
+        "done": 0
+      },
+      "stopped_at": "U1:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T18:52:49.373529Z",
+      "finished_at": "2026-09-09T18:52:56.757218Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U1:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T18:53:04.975886Z",
+      "finished_at": "2026-09-09T18:54:19.907675Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U2:hand",
+        "hand-step=U2:hand — replace _arg0() in test/tdd/001-subscription-port/u2_test.dart with a representative PurchaseRequest — then re-run zfa tdd make U2 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 9,
+        "red": 1,
+        "green": 0,
+        "done": 1
+      },
+      "stopped_at": "U2:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T18:53:04.971552Z",
+      "finished_at": "2026-09-09T18:54:19.913179Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U2:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T18:54:28.194289Z",
+      "finished_at": "2026-09-09T18:55:38.340781Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U3:verify-red",
+        "step_error=U3:verify-red outcome=compile-error exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 9,
+        "red": 0,
+        "green": 1,
+        "done": 1
+      },
+      "stopped_at": "U3:verify-red",
+      "error": {
+        "behavior": "U3",
+        "step": "verify-red",
+        "outcome": "compile-error",
+        "exit_code": 1,
+        "command": "/Users/arrrrny/.local/bin/zfa tdd verify-red U3 --feature 001-subscription-port --project /Users/arrrrny/Developer/zuraffa_subscriptions",
+        "output": "zfa tdd verify-red: behavior U3\n   feature: 001-subscription-port\n   test: /Users/arrrrny/Developer/zuraffa_subscriptions/test/tdd/001-subscription-port/u3_test.dart\n   command: dart test {file} --plain-name \"{name}\"\n   runner exit: 1\n   classification: compile-error\nverify-red: behavior=U3 classification=compile-error certified=false feature=001-subscription-port\n\nzfa tdd verify-red: classification compile-error — fix the compile error in the test or its subject, then re-run `zfa tdd verify-red <behavior-id>`\n   no evidence written"
+      }
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T18:54:28.190812Z",
+      "finished_at": "2026-09-09T18:55:38.342490Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U3:verify-red",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T18:55:45.668756Z",
+      "finished_at": "2026-09-09T18:56:19.444773Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U3:verify-red",
+        "step_error=U3:verify-red outcome=compile-error exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 9,
+        "red": 0,
+        "green": 2,
+        "done": 0
+      },
+      "stopped_at": "U3:verify-red",
+      "error": {
+        "behavior": "U3",
+        "step": "verify-red",
+        "outcome": "compile-error",
+        "exit_code": 1,
+        "command": "/Users/arrrrny/.local/bin/zfa tdd verify-red U3 --feature 001-subscription-port --project /Users/arrrrny/Developer/zuraffa_subscriptions",
+        "output": "zfa tdd verify-red: behavior U3\n   feature: 001-subscription-port\n   test: /Users/arrrrny/Developer/zuraffa_subscriptions/test/tdd/001-subscription-port/u3_test.dart\n   command: dart test {file} --plain-name \"{name}\"\n   runner exit: 1\n   classification: compile-error\nverify-red: behavior=U3 classification=compile-error certified=false feature=001-subscription-port\n\nzfa tdd verify-red: classification compile-error — fix the compile error in the test or its subject, then re-run `zfa tdd verify-red <behavior-id>`\n   no evidence written"
+      }
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T18:55:45.666494Z",
+      "finished_at": "2026-09-09T18:56:19.449124Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U3:verify-red",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T18:59:01.611584Z",
+      "finished_at": "2026-09-09T18:59:30.881116Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U3:hand",
+        "hand-step=U3:hand — replace _arg0() in test/tdd/001-subscription-port/u3_test.dart with a representative StorePurchase — then re-run zfa tdd make U3 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 8,
+        "red": 1,
+        "green": 2,
+        "done": 0
+      },
+      "stopped_at": "U3:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T18:59:01.609184Z",
+      "finished_at": "2026-09-09T18:59:30.884515Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U3:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T18:59:35.717668Z",
+      "finished_at": "2026-09-09T19:01:34.108585Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U4:hand",
+        "hand-step=U4:hand — replace the zfa:tdd: vacuous-guard guard at test/tdd/001-subscription-port/u4_test.dart with an assertion on the observable outcome, remove the marker, then re-run make (issue #1308)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 7,
+        "red": 1,
+        "green": 2,
+        "done": 1
+      },
+      "stopped_at": "U4:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T18:59:35.715636Z",
+      "finished_at": "2026-09-09T19:01:34.111930Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U4:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:01:39.037984Z",
+      "finished_at": "2026-09-09T19:04:05.489838Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U5:hand",
+        "hand-step=U5:hand — replace the zfa:tdd: vacuous-guard guard at test/tdd/001-subscription-port/u5_test.dart with an assertion on the observable outcome, remove the marker, then re-run make (issue #1308)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 6,
+        "red": 1,
+        "green": 3,
+        "done": 1
+      },
+      "stopped_at": "U5:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:01:39.034315Z",
+      "finished_at": "2026-09-09T19:04:05.494370Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U5:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:04:11.541245Z",
+      "finished_at": "2026-09-09T19:05:39.750070Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U4:verify-red",
+        "step_error=U4:verify-red outcome=compile-error exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 7,
+        "red": 1,
+        "green": 3,
+        "done": 0
+      },
+      "stopped_at": "U4:verify-red",
+      "error": {
+        "behavior": "U4",
+        "step": "verify-red",
+        "outcome": "compile-error",
+        "exit_code": 1,
+        "command": "/Users/arrrrny/.local/bin/zfa tdd verify-red U4 --feature 001-subscription-port --project /Users/arrrrny/Developer/zuraffa_subscriptions",
+        "output": "zfa tdd verify-red: behavior U4\n   feature: 001-subscription-port\n   test: /Users/arrrrny/Developer/zuraffa_subscriptions/test/tdd/001-subscription-port/u4_test.dart\n   command: dart test {file} --plain-name \"{name}\"\n   runner exit: 1\n   classification: compile-error\nverify-red: behavior=U4 classification=compile-error certified=false feature=001-subscription-port\n\nzfa tdd verify-red: classification compile-error — fix the compile error in the test or its subject, then re-run `zfa tdd verify-red <behavior-id>`\n   no evidence written"
+      }
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:04:11.538023Z",
+      "finished_at": "2026-09-09T19:05:39.754815Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U4:verify-red",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:05:44.219014Z",
+      "finished_at": "2026-09-09T19:05:49.421665Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U1:verify-red",
+        "step_error=U1:verify-red outcome=compile-error exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 10,
+        "red": 1,
+        "green": 0,
+        "done": 0
+      },
+      "stopped_at": "U1:verify-red",
+      "error": {
+        "behavior": "U1",
+        "step": "verify-red",
+        "outcome": "compile-error",
+        "exit_code": 1,
+        "command": "/Users/arrrrny/.local/bin/zfa tdd verify-red U1 --feature 001-subscription-port --project /Users/arrrrny/Developer/zuraffa_subscriptions",
+        "output": "zfa tdd verify-red: behavior U1\n   feature: 001-subscription-port\n   test: /Users/arrrrny/Developer/zuraffa_subscriptions/test/tdd/001-subscription-port/u1_test.dart\n   command: dart test {file} --plain-name \"{name}\"\n   runner exit: 1\n   classification: compile-error\nverify-red: behavior=U1 classification=compile-error certified=false feature=001-subscription-port\n\nzfa tdd verify-red: classification compile-error — fix the compile error in the test or its subject, then re-run `zfa tdd verify-red <behavior-id>`\n   no evidence written"
+      }
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:05:44.215782Z",
+      "finished_at": "2026-09-09T19:05:49.424661Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U1:verify-red",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:07:06.184301Z",
+      "finished_at": "2026-09-09T19:11:39.483866Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U8:hand",
+        "hand-step=U8:hand — replace the zfa:tdd: vacuous-guard guard at test/tdd/001-subscription-port/u8_test.dart with an assertion on the observable outcome, remove the marker, then re-run make (issue #1308)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 3,
+        "red": 1,
+        "green": 4,
+        "done": 3
+      },
+      "stopped_at": "U8:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:07:06.180778Z",
+      "finished_at": "2026-09-09T19:11:39.490084Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U8:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "reset",
+      "started_at": "2026-09-09T19:16:04.337560Z",
+      "finished_at": "2026-09-09T19:16:04.337560Z",
+      "gate_state": "not_assessed",
+      "receipts": [],
+      "violations": [],
+      "refs": {
+        "engine_receipt": null,
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "reset",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:16:04.448531Z",
+      "finished_at": "2026-09-09T19:16:11.382930Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U1:hand",
+        "hand-step=U1:hand — replace _arg0() in test/tdd/001-subscription-port/u1_test.dart with a representative List<String> — then re-run zfa tdd make U1 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 7,
+        "red": 1,
+        "green": 0,
+        "done": 3
+      },
+      "stopped_at": "U1:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:16:04.445381Z",
+      "finished_at": "2026-09-09T19:16:11.388454Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U1:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:17:17.851996Z",
+      "finished_at": "2026-09-09T19:17:52.074379Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U2:hand",
+        "hand-step=U2:hand — replace _arg0() in test/tdd/001-subscription-port/u2_test.dart with a representative PurchaseRequest — then re-run zfa tdd make U2 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 6,
+        "red": 1,
+        "green": 0,
+        "done": 4
+      },
+      "stopped_at": "U2:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:17:17.850139Z",
+      "finished_at": "2026-09-09T19:17:52.078358Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U2:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:17:56.939470Z",
+      "finished_at": "2026-09-09T19:19:08.948051Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U3:hand",
+        "hand-step=U3:hand — replace _arg0() in test/tdd/001-subscription-port/u3_test.dart with a representative StorePurchase — then re-run zfa tdd make U3 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 5,
+        "red": 1,
+        "green": 1,
+        "done": 4
+      },
+      "stopped_at": "U3:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:17:56.937512Z",
+      "finished_at": "2026-09-09T19:19:08.951295Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U3:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:19:13.658593Z",
+      "finished_at": "2026-09-09T19:20:42.852748Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U4:hand",
+        "hand-step=U4:hand — replace the zfa:tdd: vacuous-guard guard at test/tdd/001-subscription-port/u4_test.dart with an assertion on the observable outcome, remove the marker, then re-run make (issue #1308)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 4,
+        "red": 1,
+        "green": 2,
+        "done": 4
+      },
+      "stopped_at": "U4:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:19:13.656882Z",
+      "finished_at": "2026-09-09T19:20:42.859515Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U4:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:20:47.738635Z",
+      "finished_at": "2026-09-09T19:21:53.071591Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U5:hand",
+        "hand-step=U5:hand — replace the zfa:tdd: vacuous-guard guard at test/tdd/001-subscription-port/u5_test.dart with an assertion on the observable outcome, remove the marker, then re-run make (issue #1308)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 3,
+        "red": 1,
+        "green": 3,
+        "done": 4
+      },
+      "stopped_at": "U5:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:20:47.735247Z",
+      "finished_at": "2026-09-09T19:21:53.076579Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U5:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:22:01.417206Z",
+      "finished_at": "2026-09-09T19:23:41.839404Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U6:make"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 2,
+        "red": 1,
+        "green": 4,
+        "done": 4
+      },
+      "stopped_at": "U6:make"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:22:01.414178Z",
+      "finished_at": "2026-09-09T19:23:41.844681Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U6:make",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:23:48.862622Z",
+      "finished_at": "2026-09-09T19:25:05.862781Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U6:make"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 2,
+        "red": 1,
+        "green": 5,
+        "done": 3
+      },
+      "stopped_at": "U6:make"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:23:48.859443Z",
+      "finished_at": "2026-09-09T19:25:05.872006Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U6:make",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:25:24.875466Z",
+      "finished_at": "2026-09-09T19:26:56.217800Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U7:make"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 1,
+        "red": 1,
+        "green": 5,
+        "done": 4
+      },
+      "stopped_at": "U7:make"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:25:24.872654Z",
+      "finished_at": "2026-09-09T19:26:56.224453Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U7:make",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:27:06.786912Z",
+      "finished_at": "2026-09-09T19:29:17.982186Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U8:hand",
+        "hand-step=U8:hand — replace the zfa:tdd: vacuous-guard guard at test/tdd/001-subscription-port/u8_test.dart with an assertion on the observable outcome, remove the marker, then re-run make (issue #1308)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 0,
+        "red": 1,
+        "green": 6,
+        "done": 4
+      },
+      "stopped_at": "U8:hand"
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:27:06.785229Z",
+      "finished_at": "2026-09-09T19:29:17.988042Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U8:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:29:25.102981Z",
+      "finished_at": "2026-09-09T19:36:55.391037Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 0,
+        "red": 0,
+        "green": 0,
+        "done": 11
+      },
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "skin",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:36:55.398041Z",
+      "finished_at": "2026-09-09T19:36:55.458676Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-skin-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [],
+      "counts": {
+        "total": 0,
+        "pending": 0,
+        "red": 0,
+        "green": 0,
+        "done": 0
+      },
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:29:25.098449Z",
+      "finished_at": "2026-09-09T19:36:55.466082Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-engine-receipt.json",
+        "tdd/04-skin-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:37:38.711797Z",
+      "finished_at": "2026-09-09T19:43:50.556358Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 11,
+        "pending": 0,
+        "red": 0,
+        "green": 0,
+        "done": 11
+      },
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "skin",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:43:50.564171Z",
+      "finished_at": "2026-09-09T19:43:50.628406Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-skin-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [],
+      "counts": {
+        "total": 0,
+        "pending": 0,
+        "red": 0,
+        "green": 0,
+        "done": 0
+      },
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:37:38.709378Z",
+      "finished_at": "2026-09-09T19:43:50.634959Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-engine-receipt.json",
+        "tdd/04-skin-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T19:53:47.110917Z",
+      "finished_at": "2026-09-09T19:54:53.213353Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U5:make",
+        "step_error=U5:make outcome=generation-error exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 12,
+        "pending": 4,
+        "red": 1,
+        "green": 4,
+        "done": 3
+      },
+      "stopped_at": "U5:make",
+      "error": {
+        "behavior": "U5",
+        "step": "make",
+        "outcome": "generation-error",
+        "exit_code": 1,
+        "command": "/Users/arrrrny/.local/bin/zfa tdd make U5 --feature 001-subscription-port --project /Users/arrrrny/Developer/zuraffa_subscriptions --suite-baseline /Users/arrrrny/Developer/zuraffa_subscriptions/specs/001-subscription-port/tdd/run-baseline.json",
+        "output": "zfa tdd make: behavior U5\n   feature: 001-subscription-port\n   test: /Users/arrrrny/Developer/zuraffa_subscriptions/test/tdd/001-subscription-port/u5_test.dart\n   suite baseline: cached (2026-09-09T18:48:51.549278Z) — 0 pre-existing failure(s) (issue #741)\n   entity Entitlement already exists — reuse (never overwrite hand-tuned fields)\n   plan: 3 step(s)\nzfa tdd make: generation step failed at index 2 (build generated code for behavior U5):\n   command: `/Users/arrrrny/.local/bin/zfa build`\n   exit: 1\n   output (tail):\n   Entities: 4, Dart files: 55\n🔨 Running build_runner build...\n\n⚠️  Build failed (exit 255) — pub resolution error detected.\n   A pub resolution failure is not a cache problem: skipping the clean-cache retry (cache state cannot fix resolution).\n--> fix: resolve the pubspec problem reported above (e.g. a stale dependency_overrides path), then re-run `zfa build`.\nBecause zuraffa_subscriptions depends on zuraffa_auth from path which doesn't exist (No pubspec.yaml found for package zuraffa_auth in /Users/arrrrny/Developer/zuraffa_auth.), version solving failed.\n\n\nmake: behavior=U5 outcome=generation-error feature=001-subscription-port"
+      }
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T19:53:47.109165Z",
+      "finished_at": "2026-09-09T19:54:53.217616Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U5:make",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "gate",
+      "started_at": "2026-09-09T19:55:33.554824Z",
+      "finished_at": "2026-09-09T19:55:33.557757Z",
+      "gate_state": "preflight_red",
+      "receipts": [],
+      "violations": [
+        "cert-gate: entity=Entitlement refused (CORE entity \"Entitlement\" is wired into the engine tree but has no mock-cert.Entitlement.json receipt — the framework never certified its mock.)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "preflight-refused",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "gate",
+      "started_at": "2026-09-09T19:55:42.402685Z",
+      "finished_at": "2026-09-09T19:55:42.406558Z",
+      "gate_state": "preflight_red",
+      "receipts": [],
+      "violations": [
+        "cert-gate: entity=Entitlement refused (mock-cert.Entitlement.json has unsatisfied methods (create, delete, get, getList, update) — the certification is red.)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "preflight-refused",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "gate",
+      "started_at": "2026-09-09T19:55:59.291468Z",
+      "finished_at": "2026-09-09T19:55:59.298131Z",
+      "gate_state": "preflight_red",
+      "receipts": [],
+      "violations": [
+        "cert-gate: entity=Entitlement refused (mock-cert.Entitlement.json has unsatisfied methods (create, delete, get, getList, update) — the certification is red.)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "preflight-refused",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "gate",
+      "started_at": "2026-09-09T20:00:01.862393Z",
+      "finished_at": "2026-09-09T20:00:01.869608Z",
+      "gate_state": "preflight_red",
+      "receipts": [],
+      "violations": [
+        "cert-gate: entity=Entitlement refused (mock-cert.Entitlement.json has unsatisfied methods (create, delete, get, getList, update) — the certification is red.)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "preflight-refused",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T20:02:53.008991Z",
+      "finished_at": "2026-09-09T20:04:34.721433Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=A1:make",
+        "step_error=A1:make outcome=unexpressible exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 12,
+        "pending": 0,
+        "red": 1,
+        "green": 8,
+        "done": 3
+      },
+      "stopped_at": "A1:make",
+      "error": {
+        "behavior": "A1",
+        "step": "make",
+        "outcome": "unexpressible",
+        "exit_code": 1,
+        "command": "/Users/arrrrny/.local/bin/zfa tdd make A1 --feature 001-subscription-port --project /Users/arrrrny/Developer/zuraffa_subscriptions --suite-baseline /Users/arrrrny/Developer/zuraffa_subscriptions/specs/001-subscription-port/tdd/run-baseline.json",
+        "output": "zfa tdd make: behavior A1\n   feature: 001-subscription-port\n   test: /Users/arrrrny/Developer/zuraffa_subscriptions/test/tdd/001-subscription-port/a1_test.dart\n   suite baseline: cached (2026-09-09T20:02:58.686489Z) — 1 pre-existing failure(s) (issue #741)\n   composition fallback disengaged: green unit subject \"U9\" has no registry record with a subject_path in /Users/arrrrny/Developer/zuraffa_subscriptions/specs/001-subscription-port/tdd/artifacts.json. Run `zfa tdd gen U9` to restore its artifacts.\nzfa tdd make: cannot plan a generation for behavior \"A1\". behavior \"A1\" requires an implementation the zuraffa generation pipeline cannot express: no generator surface maps the behavior description \"the granted entitlement is owned by the app account and `hasEntitlement` is true for that user only.\" to a `zfa entity create` / `zfa make` / `zfa build` invocation. File a zuraffa gap per the STOP-ON-ROADBLOCK policy.\nmake: behavior=A1 outcome=unexpressible feature=001-subscription-port"
+      }
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T20:02:53.005019Z",
+      "finished_at": "2026-09-09T20:04:34.727101Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at A1:make",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T20:04:44.694934Z",
+      "finished_at": "2026-09-09T20:06:58.685501Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=A1:make",
+        "step_error=A1:make outcome=unexpressible exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 12,
+        "pending": 0,
+        "red": 1,
+        "green": 8,
+        "done": 3
+      },
+      "stopped_at": "A1:make",
+      "error": {
+        "behavior": "A1",
+        "step": "make",
+        "outcome": "unexpressible",
+        "exit_code": 1,
+        "command": "/Users/arrrrny/.local/bin/zfa tdd make A1 --feature 001-subscription-port --project /Users/arrrrny/Developer/zuraffa_subscriptions --suite-baseline /Users/arrrrny/Developer/zuraffa_subscriptions/specs/001-subscription-port/tdd/run-baseline.json",
+        "output": "zfa tdd make: behavior A1\n   feature: 001-subscription-port\n   test: /Users/arrrrny/Developer/zuraffa_subscriptions/test/tdd/001-subscription-port/a1_test.dart\n   suite baseline: cached (2026-09-09T20:02:58.686489Z) — 1 pre-existing failure(s) (issue #741)\n   composition fallback disengaged: green unit subject \"U9\" has no registry record with a subject_path in /Users/arrrrny/Developer/zuraffa_subscriptions/specs/001-subscription-port/tdd/artifacts.json. Run `zfa tdd gen U9` to restore its artifacts.\nzfa tdd make: cannot plan a generation for behavior \"A1\". behavior \"A1\" requires an implementation the zuraffa generation pipeline cannot express: no generator surface maps the behavior description \"the granted entitlement is owned by the app account and `hasEntitlement` is true for that user only.\" to a `zfa entity create` / `zfa make` / `zfa build` invocation. File a zuraffa gap per the STOP-ON-ROADBLOCK policy.\nmake: behavior=A1 outcome=unexpressible feature=001-subscription-port"
+      }
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T20:04:44.692466Z",
+      "finished_at": "2026-09-09T20:06:58.700199Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at A1:make",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T20:07:51.159430Z",
+      "finished_at": "2026-09-09T20:09:45.757677Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=A1:make",
+        "step_error=A1:make outcome=unexpressible exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 12,
+        "pending": 0,
+        "red": 1,
+        "green": 8,
+        "done": 3
+      },
+      "stopped_at": "A1:make",
+      "error": {
+        "behavior": "A1",
+        "step": "make",
+        "outcome": "unexpressible",
+        "exit_code": 1,
+        "command": "/Users/arrrrny/.local/bin/zfa tdd make A1 --feature 001-subscription-port --project /Users/arrrrny/Developer/zuraffa_subscriptions --suite-baseline /Users/arrrrny/Developer/zuraffa_subscriptions/specs/001-subscription-port/tdd/run-baseline.json",
+        "output": "zfa tdd make: behavior A1\n   feature: 001-subscription-port\n   test: /Users/arrrrny/Developer/zuraffa_subscriptions/test/tdd/001-subscription-port/a1_test.dart\n   suite baseline: cached (2026-09-09T20:02:58.686489Z) — 1 pre-existing failure(s) (issue #741)\n   composition fallback disengaged: green unit subject \"U9\" has no registry record with a subject_path in /Users/arrrrny/Developer/zuraffa_subscriptions/specs/001-subscription-port/tdd/artifacts.json. Run `zfa tdd gen U9` to restore its artifacts.\nzfa tdd make: cannot plan a generation for behavior \"A1\". behavior \"A1\" requires an implementation the zuraffa generation pipeline cannot express: no generator surface maps the behavior description \"the granted entitlement is owned by the app account and `hasEntitlement` is true for that user only.\" to a `zfa entity create` / `zfa make` / `zfa build` invocation. File a zuraffa gap per the STOP-ON-ROADBLOCK policy.\nmake: behavior=A1 outcome=unexpressible feature=001-subscription-port"
+      }
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T20:07:51.156385Z",
+      "finished_at": "2026-09-09T20:09:45.762927Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at A1:make",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-09T20:12:23.790038Z",
+      "finished_at": "2026-09-09T20:18:49.261617Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [
+        "A1",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "counts": {
+        "total": 12,
+        "pending": 0,
+        "red": 0,
+        "green": 0,
+        "done": 12
+      },
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "skin",
+      "phase": "drive",
+      "started_at": "2026-09-09T20:18:49.265862Z",
+      "finished_at": "2026-09-09T20:18:49.313513Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-skin-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [],
+      "counts": {
+        "total": 0,
+        "pending": 0,
+        "red": 0,
+        "green": 0,
+        "done": 0
+      },
+      "stopped_at": null
+    },
+    {
+      "feature": "001-subscription-port",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-09T20:12:23.787464Z",
+      "finished_at": "2026-09-09T20:18:49.316755Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-engine-receipt.json",
+        "tdd/04-skin-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [
+        "A1",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11"
+      ],
+      "stopped_at": null
+    }
+  ]
+}

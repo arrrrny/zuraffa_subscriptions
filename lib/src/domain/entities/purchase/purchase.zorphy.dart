@@ -52,6 +52,33 @@ class Purchase {
     );
   }
 
+  /// Returns a copy of this entity with [field] set to [value].
+  ///
+  /// Delegates to [copyWith]: the receiver is never mutated and a
+  /// null [value] keeps the current field value.
+  Purchase copyWithField<T>(Field<Purchase, T> field, T value) {
+    switch (field.name) {
+      case 'id':
+        return copyWith(id: value as String);
+      case 'productId':
+        return copyWith(productId: value as String);
+      case 'state':
+        return copyWith(state: value as PurchaseState);
+      case 'purchasedAt':
+        return copyWith(purchasedAt: value as int);
+      case 'expiresAt':
+        return copyWith(expiresAt: value as int?);
+      case 'userId':
+        return copyWith(userId: value as String);
+      default:
+        throw ArgumentError.value(
+          field.name,
+          'field',
+          'Purchase has no settable field with this name',
+        );
+    }
+  }
+
   Purchase copyWithPurchase({
     String? id,
     String? productId,
@@ -223,6 +250,10 @@ extension PurchasePropertyHelpers on Purchase {
 
   bool get isStateFailed {
     return this.state == PurchaseState.failed;
+  }
+
+  bool get isStateRevoked {
+    return this.state == PurchaseState.revoked;
   }
 
   bool get hasExpiresAt {

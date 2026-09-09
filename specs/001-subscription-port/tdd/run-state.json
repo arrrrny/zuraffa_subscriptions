@@ -1,0 +1,18 @@
+{
+  "feature": "001-subscription-port",
+  "behavior_states": {
+    "U1": "pending",
+    "U2": "pending",
+    "U3": "pending",
+    "U4": "pending",
+    "U5": "pending",
+    "U6": "pending",
+    "U7": "pending",
+    "U8": "pending",
+    "U9": "done",
+    "U10": "done",
+    "U11": "done",
+    "A1": "done"
+  },
+  "dropped": []
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "spec": 893,
+  "entity": "Entitlement",
+  "fixture_source": "lib/src/data/mock/entitlement_mock_data.dart",
+  "records": [
+    {
+      "id": "fixture-id-1",
+      "userId": "fixture-userId-1",
+      "productId": "fixture-productId-1",
+      "state": "state-1",
+      "grantedAt": 1,
+      "expiresAt": 1
+    },
+    {
+      "id": "fixture-id-2",
+      "userId": "fixture-userId-2",
+      "productId": "fixture-productId-2",
+      "state": "state-2",
+      "grantedAt": 2,
+      "expiresAt": 2
+    },
+    {
+      "id": "fixture-id-3",
+      "userId": "fixture-userId-3",
+      "productId": "fixture-productId-3",
+      "state": "state-3",
+      "grantedAt": 3,
+      "expiresAt": null
+    }
+  ]
+}

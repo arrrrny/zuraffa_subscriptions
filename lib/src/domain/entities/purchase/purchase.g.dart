@@ -38,4 +38,5 @@ const _$PurchaseStateEnumMap = {
   PurchaseState.expired: 'expired',
   PurchaseState.pending: 'pending',
   PurchaseState.failed: 'failed',
+  PurchaseState.revoked: 'revoked',
 };

@@ -52,6 +52,33 @@ class Entitlement {
     );
   }
 
+  /// Returns a copy of this entity with [field] set to [value].
+  ///
+  /// Delegates to [copyWith]: the receiver is never mutated and a
+  /// null [value] keeps the current field value.
+  Entitlement copyWithField<T>(Field<Entitlement, T> field, T value) {
+    switch (field.name) {
+      case 'id':
+        return copyWith(id: value as String);
+      case 'userId':
+        return copyWith(userId: value as String);
+      case 'productId':
+        return copyWith(productId: value as String);
+      case 'state':
+        return copyWith(state: value as EntitlementState);
+      case 'grantedAt':
+        return copyWith(grantedAt: value as int);
+      case 'expiresAt':
+        return copyWith(expiresAt: value as int?);
+      default:
+        throw ArgumentError.value(
+          field.name,
+          'field',
+          'Entitlement has no settable field with this name',
+        );
+    }
+  }
+
   Entitlement copyWithEntitlement({
     String? id,
     String? userId,

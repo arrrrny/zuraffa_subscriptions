@@ -63,7 +63,12 @@ class SubscriptionService {
             receipt: storePurchase.receipt,
           )
         : storePurchase;
-    final entitlement = _mapToEntitlement(effective);
+    final entitlement = _mapToEntitlement(
+      effective,
+      // The request's app account owns the entitlement; anonymous
+      // purchases fall back to the transaction id (spec 001 FR-002).
+      userId: request.appAccountUserId,
+    );
     _entitlements[entitlement.id] = entitlement;
     return effective;
   }
@@ -140,14 +145,26 @@ class SubscriptionService {
   // ── internals ───────────────────────────────────────────────────────
 
   Entitlement _mapToEntitlement(StorePurchase purchase, {String? userId}) {
-    final active =
-        purchase.state == PurchaseState.purchased ||
-        purchase.state == PurchaseState.restored;
+    // The full store-outcome → domain-state mapping (spec 001 FR-002,
+    // FR-004, FR-006, FR-007): purchased/restored grant active; pending
+    // parks as pending (never gates); expired and revoked land in their
+    // honest states; cancelled/failed are failure outcomes — adapters
+    // SHOULD raise typed errors instead, and a returned one parks as
+    // pending, which never gates.
+    const stateMapping = <PurchaseState, EntitlementState>{
+      PurchaseState.purchased: EntitlementState.active,
+      PurchaseState.restored: EntitlementState.active,
+      PurchaseState.pending: EntitlementState.pending,
+      PurchaseState.expired: EntitlementState.expired,
+      PurchaseState.revoked: EntitlementState.revoked,
+      PurchaseState.cancelled: EntitlementState.pending,
+      PurchaseState.failed: EntitlementState.pending,
+    };
     return Entitlement(
       id: 'ent-${purchase.transactionId}',
       userId: userId ?? purchase.transactionId,
       productId: purchase.productId,
-      state: active ? EntitlementState.active : EntitlementState.pending,
+      state: stateMapping[purchase.state] ?? EntitlementState.pending,
       grantedAt: purchase.purchasedAt,
       expiresAt: purchase.expiresAt,
     );
@@ -158,12 +175,13 @@ class SubscriptionService {
     int stamp,
     Duration gracePeriod,
   ) {
+    // Revoked is preserved verbatim — clock math never re-activates or
+    // expires a revoked entitlement (spec 001 FR-005/FR-006).
+    if (entitlement.state == EntitlementState.revoked) return entitlement;
     final expiresAt = entitlement.expiresAt;
     if (expiresAt == null) return entitlement;
     if (stamp < expiresAt) {
-      return entitlement.state == EntitlementState.revoked
-          ? entitlement
-          : entitlement.copyWith(state: EntitlementState.active);
+      return entitlement.copyWith(state: EntitlementState.active);
     }
     if (stamp < expiresAt + gracePeriod.inMilliseconds) {
       return entitlement.copyWith(state: EntitlementState.gracePeriod);

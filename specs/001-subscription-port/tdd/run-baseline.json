@@ -1,0 +1,1 @@
+{"command":"dart test","exitCode":1,"failedTests":["test/tdd/001-subscription-port/a1_test.dart: A1 (AC-1) A1 — the granted entitlement is owned by the app account and `hasEntitlement` is true for that user only."],"capturedAt":"2026-09-09T20:02:58.686489Z","parseable":true}

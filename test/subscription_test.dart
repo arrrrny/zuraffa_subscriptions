@@ -39,8 +39,9 @@ void main() {
       );
 
       expect(purchase.state, PurchaseState.purchased);
-      // The default scripted transaction maps with transactionId identity.
-      final entitlements = await subs.entitlementsFor('txn-default');
+      // The purchase is attributed to the request's app account
+      // (spec 001-subscription-port FR-002).
+      final entitlements = await subs.entitlementsFor(userId);
       expect(entitlements, hasLength(1));
       expect(entitlements.first.state, EntitlementState.active);
       expect(entitlements.first.productId, 'pro.monthly');
@@ -118,7 +119,6 @@ void main() {
   });
 
   group('state derivation against the clock', () {
-
     test('before expiry: active', () async {
       final store = storeWithCatalog();
       final subs = SubscriptionService(store: store, now: () => 5_000);
@@ -203,8 +203,8 @@ void main() {
         PurchaseRequest(productId: 'pro.monthly', appAccountUserId: 'u-gate'),
       );
 
-      expect(await subs.hasEntitlement('txn-gate', 'pro.monthly'), isTrue);
-      expect(await subs.hasEntitlement('txn-gate', 'boost.one'), isFalse);
+      expect(await subs.hasEntitlement('u-gate', 'pro.monthly'), isTrue);
+      expect(await subs.hasEntitlement('u-gate', 'boost.one'), isFalse);
       expect(await subs.hasEntitlement('nobody', 'pro.monthly'), isFalse);
     });
 

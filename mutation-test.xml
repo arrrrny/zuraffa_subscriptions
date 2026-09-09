@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  mutation-test.xml — scopes mutation_test to the production surface pinned
+  by specs/001-subscription-port (the service, the in-memory store, the
+  enums, and the store port). The lib/tdd subjects are the test harness of
+  this feature (their expects ARE the assertions), so mutating them is
+  noise; the production files are the honest mutation target.
+
+  Run:    dart run mutation_test mutation-test.xml -f md -o mutation-test-report
+-->
+<mutations version="1.0">
+  <files>
+    <file>lib/src/subscription_service.dart</file>
+    <file>lib/src/data/store/in_memory_subscription_store.dart</file>
+    <file>lib/src/domain/entities/enums/purchase_state.dart</file>
+    <file>lib/src/domain/entities/enums/entitlement_state.dart</file>
+    <file>lib/src/domain/store/subscription_store.dart</file>
+  </files>
+  <commands>
+    <command group="test" expected-return="0" working-directory=".">dart test -j 4</command>
+  </commands>
+</mutations>

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "bug": 832,
+  "families": [],
+  "mocks": [
+    "Entitlement"
+  ],
+  "files": {
+    "entitlement_fixtures.json": {
+      "sha256": "00c9a0f4963f509a2b20988f784b1ddee83bf555f6c158f56853dfb7b3930bb1",
+      "bytes": 714
+    },
+    "mock-cert.Entitlement.json": {
+      "sha256": "6e08c387b1c8dd898ca0ebfba8e7d1538b486644410f65bf7956a9f37bcad6cc",
+      "bytes": 864
+    }
+  },
+  "digest": "1f0f4ca30fac71beb89ae73adca559e43c5a0e252ef54cc23f50ee3a445c303f"
+}

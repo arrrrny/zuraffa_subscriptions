@@ -57,6 +57,35 @@ class Product {
     );
   }
 
+  /// Returns a copy of this entity with [field] set to [value].
+  ///
+  /// Delegates to [copyWith]: the receiver is never mutated and a
+  /// null [value] keeps the current field value.
+  Product copyWithField<T>(Field<Product, T> field, T value) {
+    switch (field.name) {
+      case 'id':
+        return copyWith(id: value as String);
+      case 'storeId':
+        return copyWith(storeId: value as String);
+      case 'title':
+        return copyWith(title: value as String);
+      case 'description':
+        return copyWith(description: value as String);
+      case 'priceMicros':
+        return copyWith(priceMicros: value as int);
+      case 'currency':
+        return copyWith(currency: value as String);
+      case 'period':
+        return copyWith(period: value as String);
+      default:
+        throw ArgumentError.value(
+          field.name,
+          'field',
+          'Product has no settable field with this name',
+        );
+    }
+  }
+
   Product copyWithProduct({
     String? id,
     String? storeId,

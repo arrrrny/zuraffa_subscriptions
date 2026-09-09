@@ -42,6 +42,32 @@ class EntitlementSnapshot {
     );
   }
 
+  /// Returns a copy of this entity with [field] set to [value].
+  ///
+  /// Delegates to [copyWith]: the receiver is never mutated and a
+  /// null [value] keeps the current field value.
+  EntitlementSnapshot copyWithField<T>(
+    Field<EntitlementSnapshot, T> field,
+    T value,
+  ) {
+    switch (field.name) {
+      case 'id':
+        return copyWith(id: value as String);
+      case 'userId':
+        return copyWith(userId: value as String);
+      case 'entitlements':
+        return copyWith(entitlements: value as List<Entitlement>);
+      case 'generatedAt':
+        return copyWith(generatedAt: value as int);
+      default:
+        throw ArgumentError.value(
+          field.name,
+          'field',
+          'EntitlementSnapshot has no settable field with this name',
+        );
+    }
+  }
+
   EntitlementSnapshot copyWithEntitlementSnapshot({
     String? id,
     String? userId,
