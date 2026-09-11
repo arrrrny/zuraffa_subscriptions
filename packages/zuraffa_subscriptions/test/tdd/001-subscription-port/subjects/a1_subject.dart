@@ -23,27 +23,27 @@
 // ignore_for_file: non_constant_identifier_names
 library;
 
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u1_subject.dart'
+import 'u1_subject.dart'
     as anchor0;
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u2_subject.dart'
+import 'u2_subject.dart'
     as anchor1;
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u3_subject.dart'
+import 'u3_subject.dart'
     as anchor2;
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u4_subject.dart'
+import 'u4_subject.dart'
     as anchor3;
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u5_subject.dart'
+import 'u5_subject.dart'
     as anchor4;
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u6_subject.dart'
+import 'u6_subject.dart'
     as anchor5;
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u7_subject.dart'
+import 'u7_subject.dart'
     as anchor6;
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u8_subject.dart'
+import 'u8_subject.dart'
     as anchor7;
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u9_subject.dart'
+import 'u9_subject.dart'
     as anchor8;
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u10_subject.dart'
+import 'u10_subject.dart'
     as anchor9;
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u11_subject.dart'
+import 'u11_subject.dart'
     as anchor10;
 
 /// Subject for behavior A1, composed against the

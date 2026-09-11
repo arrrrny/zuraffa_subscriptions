@@ -13,8 +13,7 @@ library;
 
 import 'package:test/test.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u3_subject.dart'
-    as subject;
+import 'subjects/u3_subject.dart' as subject;
 
 void main() {
   group('U3 (FR-003, SubscriptionService.finishPurchase)', () {

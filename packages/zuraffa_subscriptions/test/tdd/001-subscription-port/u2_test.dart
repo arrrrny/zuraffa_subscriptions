@@ -18,8 +18,7 @@ library;
 
 import 'package:test/test.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u2_subject.dart'
-    as subject;
+import 'subjects/u2_subject.dart' as subject;
 
 void main() {
   group('U2 (FR-002, SubscriptionService.purchase)', () {

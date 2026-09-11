@@ -13,8 +13,7 @@ library;
 
 import 'package:test/test.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u11_subject.dart'
-    as subject;
+import 'subjects/u11_subject.dart' as subject;
 
 void main() {
   group('U11 (FR-011, InMemorySubscriptionStore.purchase)', () {

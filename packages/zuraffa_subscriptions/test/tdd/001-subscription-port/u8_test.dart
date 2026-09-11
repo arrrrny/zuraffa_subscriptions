@@ -12,8 +12,7 @@ library;
 
 import 'package:test/test.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u8_subject.dart'
-    as subject;
+import 'subjects/u8_subject.dart' as subject;
 
 void main() {
   group('U8 (FR-008, SubscriptionService.snapshotFor)', () {

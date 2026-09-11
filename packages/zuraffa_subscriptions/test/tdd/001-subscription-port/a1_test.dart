@@ -7,15 +7,14 @@
 //
 // This test asserts the observable behavior described above. It is
 // "honest red" on first execution: the paired subject at
-// `package:zuraffa_subscriptions/tdd/001-subscription-port/a1_subject.dart` is unimplemented, so the test fails through an
+// `subjects/a1_subject.dart` is unimplemented, so the test fails through an
 // assertion (not an uncaught error, compile/load error, skip, or
 // placeholder). Replace the subject's
 // stub body with real implementation to make this test pass.
 library;
 
 import 'package:test/test.dart';
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/a1_subject.dart'
-    as subject;
+import 'subjects/a1_subject.dart' as subject;
 
 void main() {
   group('A1 (AC-1)', () {
