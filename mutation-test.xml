@@ -10,13 +10,13 @@
 -->
 <mutations version="1.0">
   <files>
-    <file>lib/src/subscription_service.dart</file>
-    <file>lib/src/data/store/in_memory_subscription_store.dart</file>
-    <file>lib/src/domain/entities/enums/purchase_state.dart</file>
-    <file>lib/src/domain/entities/enums/entitlement_state.dart</file>
-    <file>lib/src/domain/store/subscription_store.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/subscription_service.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/data/store/in_memory_subscription_store.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/entities/enums/purchase_state.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/entities/enums/entitlement_state.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/store/subscription_store.dart</file>
   </files>
   <commands>
-    <command group="test" expected-return="0" working-directory=".">dart test -j 4</command>
+    <command group="test" expected-return="0" working-directory="packages/zuraffa_subscriptions">dart test -j 4</command>
   </commands>
 </mutations>
