@@ -11,8 +11,7 @@
 library;
 
 import 'package:test/test.dart';
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u6_subject.dart'
-    as subject;
+import 'subjects/u6_subject.dart' as subject;
 
 void main() {
   group('U6 (FR-006, SubscriptionService.hasEntitlement)', () {

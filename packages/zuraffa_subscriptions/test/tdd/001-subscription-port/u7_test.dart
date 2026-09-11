@@ -11,8 +11,7 @@
 library;
 
 import 'package:test/test.dart';
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u7_subject.dart'
-    as subject;
+import 'subjects/u7_subject.dart' as subject;
 
 void main() {
   group('U7 (FR-007, SubscriptionException.code)', () {

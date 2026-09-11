@@ -11,8 +11,7 @@
 library;
 
 import 'package:test/test.dart';
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u9_subject.dart'
-    as subject;
+import 'subjects/u9_subject.dart' as subject;
 
 void main() {
   group('U9 (FR-009, Entities.roundTrip)', () {

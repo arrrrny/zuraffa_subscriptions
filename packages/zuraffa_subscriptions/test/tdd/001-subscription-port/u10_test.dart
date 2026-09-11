@@ -13,8 +13,7 @@ library;
 
 import 'package:get_it/get_it.dart';
 import 'package:test/test.dart';
-import 'package:zuraffa_subscriptions/tdd/001-subscription-port/u10_subject.dart'
-    as subject;
+import 'subjects/u10_subject.dart' as subject;
 
 void main() {
   group('U10 (FR-010, CompositionRoot.registerSubscriptionDependencies)', () {
