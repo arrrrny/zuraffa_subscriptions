@@ -1,0 +1,22 @@
+name: zuraffa_subscriptions_example
+description: "Demonstrates every zuraffa_subscriptions operation end to end on android, ios and macos."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get_it: ^9.2.1
+  zuraffa_subscriptions:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
