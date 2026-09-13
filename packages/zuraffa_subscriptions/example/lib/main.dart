@@ -137,15 +137,32 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
 
   Future<void> _restore() async {
     final restored = await _subs.restoreFor(_demoUser);
-    setState(() => _pending.addAll(restored));
+    setState(() {
+      // Dedupe by transaction id: restoring an already-pending (or
+      // already-finished) purchase must not duplicate list entries.
+      for (final purchase in restored) {
+        final exists = _pending
+            .any((p) => p.transactionId == purchase.transactionId);
+        if (!exists) _pending.add(purchase);
+      }
+    });
     await _refreshSnapshot();
   }
 
-  void _simulateError() {
+  Future<void> _simulateError() async {
+    // Arm the store, then immediately attempt a purchase: the verbatim
+    // store error appears in the banner without any extra steps.
     _store.setNextError(const SubscriptionException(
       'store_unavailable',
       'The simulated store refused the transaction.',
     ));
+    final product = _catalog.isNotEmpty ? _catalog.first : null;
+    if (product == null) {
+      setState(() => _error =
+          'store_unavailable: armed — the next purchase will fail');
+      return;
+    }
+    await _purchase(product);
   }
 
 
@@ -176,16 +193,32 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                   const SizedBox(height: 8),
                   if (_catalog.isEmpty) const Text('catalog empty'),
                   for (final product in _catalog)
-                    ListTile(
+                    Padding(
                       key: Key('product-${product.storeId}'),
-                      title: Text('${product.title} · ${product.period}'),
-                      subtitle: Text('${product.description} — '
-                          '${(product.priceMicros / 1000000).toStringAsFixed(2)} ${product.currency}'),
-                      isThreeLine: true,
-                      trailing: FilledButton(
-                        key: Key('buy-${product.storeId}'),
-                        onPressed: () => _purchase(product),
-                        child: const Text('purchase'),
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  '${product.title} · ${product.period} — '
+                                  '${(product.priceMicros / 1000000).toStringAsFixed(2)} ${product.currency}',
+                                  style: Theme.of(context).textTheme.titleSmall,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              FilledButton(
+                                key: Key('buy-${product.storeId}'),
+                                onPressed: () => _purchase(product),
+                                child: const Text('purchase'),
+                              ),
+                            ],
+                          ),
+                          Text(product.description),
+                        ],
                       ),
                     ),
                   const Divider(),
@@ -199,7 +232,7 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                       ),
                       OutlinedButton(
                         key: const Key('simulate-error'),
-                        onPressed: _simulateError,
+                        onPressed: () => _simulateError(),
                         child: const Text('simulate store error'),
                       ),
                     ],
@@ -217,14 +250,14 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                   children: [
                     Text('Pending purchases — finishPurchase',
                         style: Theme.of(context).textTheme.titleMedium),
-                    for (final purchase in _pending)
+                    for (final (index, purchase) in _pending.indexed)
                       ListTile(
-                        key: Key('pending-${purchase.transactionId}'),
+                        key: Key('pending-$index-${purchase.transactionId}'),
                         dense: true,
                         title: Text(purchase.productId),
                         subtitle: Text('${purchase.state.name} · ${purchase.transactionId}'),
                         trailing: TextButton(
-                          key: Key('finish-${purchase.transactionId}'),
+                          key: Key('finish-$index-${purchase.transactionId}'),
                           onPressed: () => _finish(purchase),
                           child: const Text('finish'),
                         ),
