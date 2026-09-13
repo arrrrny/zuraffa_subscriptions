@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.1
+
+- **Example app** — a fully working subscriptions demo on android, ios
+  and macos (`packages/zuraffa_subscriptions/example`): browse the
+  catalog, purchase, finish the store transaction, and watch the
+  entitlement land in the snapshot. One panel per
+  `SubscriptionStorePort` operation (products / purchase /
+  finishPurchase / restoreFor / entitlements), with
+  `SubscriptionException`s surfaced verbatim in the error banner.
+- The `InMemorySubscriptionStore` seeded with the demo catalog is the
+  example's simulator seam — the same app code runs against the real
+  StoreKit 2 / Play Billing adapters by passing a different store port.
+- A full-flow widget test drives catalog → purchase → finish →
+  entitlement → restore as executable documentation.
+
 ## 1.0.0
 
 - **First published release** of the typed in-app purchases and
