@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.0.0
+
+### Breaking
+
+- Widen the `zuraffa` constraint to `^7.0.1` (was `^6.2.2`). Consumers
+  still on zuraffa 6.x must upgrade to 7.x before taking this version.
+  No API changes ship with this bump — the package's public surface is
+  unchanged; only the supported zuraffa range moves.
+
+### Changed
+
+- All dependencies moved to their latest releases: `get_it ^9.3.0`,
+  `zorphy_annotation ^2.4.3`, `build_runner ^2.16.2`, `lints ^6.1.0`,
+  `mutation_test ^1.8.1`, `test ^1.32.0`.
+- Dropped `mocktail` from `dev_dependencies`. Nothing imported it and
+  nothing depended on it transitively — the certified mocks come from
+  `package:zuraffa/mock.dart`, which ships its own fakes.
+
+### Notes
+
+- zuraffa 7 split its heavy integrations (GraphQL, MinIO,
+  OpenTelemetry) out of the core manifest into opt-in companion
+  packages. That graph is entirely irrelevant to subscriptions, so the
+  upgrade sheds ~15 transitive packages (`graphql`, `minio`,
+  `opentelemetry`, the `gql_*` link stack, `rxdart`, `protobuf`, …)
+  from every consumer's lockfile.
+
 ## 1.0.1
 
 - **Example app** — a fully working subscriptions demo on android, ios
