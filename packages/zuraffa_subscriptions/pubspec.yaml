@@ -3,7 +3,7 @@ description: >-
   Typed in-app purchases and subscriptions for the Zuraffa ecosystem: a
   scriptable store port behind a service that maps transactions into
   derived entitlements.
-version: 1.0.1
+version: 2.0.0
 homepage: https://zuraffa.com
 
 environment:

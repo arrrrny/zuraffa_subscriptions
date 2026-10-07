@@ -44,7 +44,20 @@ fi
 for pkg in "zuraffa_subscriptions"; do
     f="packages/$pkg/CHANGELOG.md"
     grep -q "^## $VERSION" "$f" && continue
-    printf '%s\n\n' "$ENTRY" | cat - "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+    # Insert after a leading `# Changelog` title (with its blank line) so the
+    # entry lands under the header instead of above it.
+    HEADER_LINE=$(grep -n '^# ' "$f" | head -1 | cut -d: -f1)
+    if [ -n "$HEADER_LINE" ] && [ "$HEADER_LINE" -le 2 ]; then
+        head -n "$HEADER_LINE" "$f" > "$f.tmp"
+        printf '\n' >> "$f.tmp"
+        printf '%s\n\n' "$ENTRY" >> "$f.tmp"
+        tail -n "+$((HEADER_LINE + 1))" "$f" >> "$f.tmp"
+        # Collapse the blank line the old file may have left dangling.
+        awk 'BEGIN{blank=0} {if ($0=="") {blank++; if (blank>1) next} else blank=0; print}' "$f.tmp" > "$f.tmp2"
+        mv "$f.tmp2" "$f" && rm -f "$f.tmp"
+    else
+        printf '%s\n\n' "$ENTRY" | cat - "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+    fi
 done
 
 git add -A
