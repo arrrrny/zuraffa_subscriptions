@@ -20,7 +20,7 @@ dev_dependencies:
   json_serializable: ^6.14.1
   lints: ^6.1.0
   mutation_test: ^1.8.1
-  test: ^1.32.0
+  test: ^1.33.0
 
 repository: https://github.com/arrrrny/zuraffa_subscriptions
 issue_tracker: https://github.com/arrrrny/zuraffa_subscriptions/issues
