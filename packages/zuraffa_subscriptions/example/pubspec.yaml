@@ -1,7 +1,7 @@
 name: zuraffa_subscriptions_example
 description: "Demonstrates every zuraffa_subscriptions operation end to end on android, ios and macos."
 publish_to: 'none'
-version: 7.5.0
+version: 7.6.0
 
 environment:
   sdk: ^3.13.2
@@ -26,5 +26,3 @@ flutter:
 dependency_overrides:
   xml: 7.1.0
 
-  zuraffa:
-    path: ../../../../zuraffa
