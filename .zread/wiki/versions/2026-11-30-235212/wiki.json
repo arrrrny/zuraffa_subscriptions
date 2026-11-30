@@ -1,0 +1,228 @@
+{
+  "id": "2026-11-30-235212",
+  "generated_at": "2026-11-30T20:52:12.998929Z",
+  "language": "en",
+  "pages": [
+    {
+      "slug": "1-what-this-monorepo-delivers-and-why-it-matters",
+      "title": "What This Monorepo Delivers and Why It Matters",
+      "file": "1-what-this-monorepo-delivers-and-why-it-matters.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "2-quick-start-your-first-purchase-to-entitlement-flow",
+      "title": "Quick Start: Your First Purchase-to-Entitlement Flow",
+      "file": "2-quick-start-your-first-purchase-to-entitlement-flow.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "3-repo-layout-package-specs-scripts-and-agent-tooling",
+      "title": "Repo Layout: Package, Specs, Scripts and Agent Tooling",
+      "file": "3-repo-layout-package-specs-scripts-and-agent-tooling.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "4-installing-dependencies-and-running-the-test-suite",
+      "title": "Installing Dependencies and Running the Test Suite",
+      "file": "4-installing-dependencies-and-running-the-test-suite.md",
+      "section": "Get Started",
+      "group": "Running and Verifying Locally",
+      "level": "Beginner"
+    },
+    {
+      "slug": "5-running-the-flutter-example-app-on-android-ios-and-macos",
+      "title": "Running the Flutter Example App on Android, iOS and macOS",
+      "file": "5-running-the-flutter-example-app-on-android-ios-and-macos.md",
+      "section": "Get Started",
+      "group": "Running and Verifying Locally",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "6-code-generation-with-build_runner-and-the-zorphy-builder",
+      "title": "Code Generation with build_runner and the Zorphy Builder",
+      "file": "6-code-generation-with-build_runner-and-the-zorphy-builder.md",
+      "section": "Get Started",
+      "group": "Running and Verifying Locally",
+      "level": "Advanced"
+    },
+    {
+      "slug": "7-architecture-overview-port-service-adapters-and-the-clean-architecture-strata",
+      "title": "Architecture Overview: Port, Service, Adapters and the Clean-Architecture Strata",
+      "file": "7-architecture-overview-port-service-adapters-and-the-clean-architecture-strata.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Contracts",
+      "level": "Beginner"
+    },
+    {
+      "slug": "8-the-store-port-contract-products-purchase-restore-finish",
+      "title": "The Store Port Contract: Products, Purchase, Restore, Finish",
+      "file": "8-the-store-port-contract-products-purchase-restore-finish.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Contracts",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "9-domain-model-product-purchase-entitlement-snapshot-and-the-state-enums",
+      "title": "Domain Model: Product, Purchase, Entitlement, Snapshot and the State Enums",
+      "file": "9-domain-model-product-purchase-entitlement-snapshot-and-the-state-enums.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Contracts",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "10-generated-code-boundaries-zorphy-entities-json-parts-and-do-not-edit-zones",
+      "title": "Generated Code Boundaries: Zorphy Entities, JSON Parts and DO-NOT-EDIT Zones",
+      "file": "10-generated-code-boundaries-zorphy-entities-json-parts-and-do-not-edit-zones.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Contracts",
+      "level": "Advanced"
+    },
+    {
+      "slug": "11-anatomy-of-the-subscription-service-api",
+      "title": "Anatomy of the Subscription Service API",
+      "file": "11-anatomy-of-the-subscription-service-api.md",
+      "section": "Deep Dive",
+      "group": "Service Behavior and Entitlement Semantics",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "12-mapping-store-outcomes-to-entitlement-states",
+      "title": "Mapping Store Outcomes to Entitlement States",
+      "file": "12-mapping-store-outcomes-to-entitlement-states.md",
+      "section": "Deep Dive",
+      "group": "Service Behavior and Entitlement Semantics",
+      "level": "Advanced"
+    },
+    {
+      "slug": "13-clock-derivation-active-grace-window-expiry-and-the-revoked-invariant",
+      "title": "Clock Derivation: Active, Grace Window, Expiry and the Revoked Invariant",
+      "file": "13-clock-derivation-active-grace-window-expiry-and-the-revoked-invariant.md",
+      "section": "Deep Dive",
+      "group": "Service Behavior and Entitlement Semantics",
+      "level": "Advanced"
+    },
+    {
+      "slug": "14-attribution-restoration-and-idempotent-finishing",
+      "title": "Attribution, Restoration and Idempotent Finishing",
+      "file": "14-attribution-restoration-and-idempotent-finishing.md",
+      "section": "Deep Dive",
+      "group": "Service Behavior and Entitlement Semantics",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "15-snapshots-and-feature-gating-for-ui-and-telemetry",
+      "title": "Snapshots and Feature Gating for UI and Telemetry",
+      "file": "15-snapshots-and-feature-gating-for-ui-and-telemetry.md",
+      "section": "Deep Dive",
+      "group": "Service Behavior and Entitlement Semantics",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "16-typed-error-taxonomy-and-stable-machine-codes",
+      "title": "Typed Error Taxonomy and Stable Machine Codes",
+      "file": "16-typed-error-taxonomy-and-stable-machine-codes.md",
+      "section": "Deep Dive",
+      "group": "Service Behavior and Entitlement Semantics",
+      "level": "Beginner"
+    },
+    {
+      "slug": "17-the-scriptable-in-memory-store-as-test-seam-and-reference-adapter",
+      "title": "The Scriptable In-Memory Store as Test Seam and Reference Adapter",
+      "file": "17-the-scriptable-in-memory-store-as-test-seam-and-reference-adapter.md",
+      "section": "Deep Dive",
+      "group": "Stores, Composition and Data Layer",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "18-writing-a-real-storekit-2-or-play-billing-adapter-as-a-federated-sibling",
+      "title": "Writing a Real StoreKit 2 or Play Billing Adapter as a Federated Sibling",
+      "file": "18-writing-a-real-storekit-2-or-play-billing-adapter-as-a-federated-sibling.md",
+      "section": "Deep Dive",
+      "group": "Stores, Composition and Data Layer",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "19-dependency-injection-composition-root-generated-bindings-and-simulation-mode",
+      "title": "Dependency Injection: Composition Root, Generated Bindings and Simulation Mode",
+      "file": "19-dependency-injection-composition-root-generated-bindings-and-simulation-mode.md",
+      "section": "Deep Dive",
+      "group": "Stores, Composition and Data Layer",
+      "level": "Advanced"
+    },
+    {
+      "slug": "20-generated-crud-stack-data-sources-repository-and-use-cases",
+      "title": "Generated CRUD Stack: Data Sources, Repository and Use Cases",
+      "file": "20-generated-crud-stack-data-sources-repository-and-use-cases.md",
+      "section": "Deep Dive",
+      "group": "Stores, Composition and Data Layer",
+      "level": "Advanced"
+    },
+    {
+      "slug": "21-mock-data-sources-and-the-mock-certification-contract",
+      "title": "Mock Data Sources and the Mock Certification Contract",
+      "file": "21-mock-data-sources-and-the-mock-certification-contract.md",
+      "section": "Deep Dive",
+      "group": "Stores, Composition and Data Layer",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "22-reading-the-behavioral-contract-spec-structure-and-requirement-ids",
+      "title": "Reading the Behavioral Contract: Spec Structure and Requirement IDs",
+      "file": "22-reading-the-behavioral-contract-spec-structure-and-requirement-ids.md",
+      "section": "Deep Dive",
+      "group": "Spec-Driven Development and Quality Evidence",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "23-the-red-green-tdd-cycle-cycle-log-and-subject-hashes",
+      "title": "The Red-Green TDD Cycle, Cycle Log and Subject Hashes",
+      "file": "23-the-red-green-tdd-cycle-cycle-log-and-subject-hashes.md",
+      "section": "Deep Dive",
+      "group": "Spec-Driven Development and Quality Evidence",
+      "level": "Advanced"
+    },
+    {
+      "slug": "24-traceability-test-list-and-coverage-proof",
+      "title": "Traceability, Test List and Coverage Proof",
+      "file": "24-traceability-test-list-and-coverage-proof.md",
+      "section": "Deep Dive",
+      "group": "Spec-Driven Development and Quality Evidence",
+      "level": "Advanced"
+    },
+    {
+      "slug": "25-mutation-testing-and-the-test-quality-audit",
+      "title": "Mutation Testing and the Test Quality Audit",
+      "file": "25-mutation-testing-and-the-test-quality-audit.md",
+      "section": "Deep Dive",
+      "group": "Spec-Driven Development and Quality Evidence",
+      "level": "Advanced"
+    },
+    {
+      "slug": "26-spec-kit-extensions-and-the-dart-tdd-profile",
+      "title": "Spec Kit Extensions and the Dart TDD Profile",
+      "file": "26-spec-kit-extensions-and-the-dart-tdd-profile.md",
+      "section": "Deep Dive",
+      "group": "Spec-Driven Development and Quality Evidence",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "27-release-workflow-version-bump-publish-and-tag",
+      "title": "Release Workflow: Version Bump, Publish and Tag",
+      "file": "27-release-workflow-version-bump-publish-and-tag.md",
+      "section": "Deep Dive",
+      "group": "Release Engineering and Contribution Rules",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "28-fleet-agent-rules-misfire-protocol-pr-pool-and-dependency-locking",
+      "title": "Fleet Agent Rules: Misfire Protocol, PR Pool and Dependency Locking",
+      "file": "28-fleet-agent-rules-misfire-protocol-pr-pool-and-dependency-locking.md",
+      "section": "Deep Dive",
+      "group": "Release Engineering and Contribution Rules",
+      "level": "Advanced"
+    }
+  ]
+}
