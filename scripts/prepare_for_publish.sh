@@ -11,8 +11,11 @@ if [ "$#" -eq 0 ]; then
 else
     VERSION=$1
 fi
-if ! [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    echo -e "${RED}Version must be semver (X.Y.Z)${NC}"; exit 1
+# Accept the fleet's prerelease line too: X.Y.Z or X.Y.Z-<prerelease>
+# (e.g. 8.0.0-dev.34) — pub.dev publishes prereleases, so the gate must not
+# reject the documented release line.
+if ! [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ ]]; then
+    echo -e "${RED}Version must be semver (X.Y.Z or X.Y.Z-<prerelease>)${NC}"; exit 1
 fi
 BRANCH="publish-$VERSION"
 ROOT_DIR="$(pwd)"
