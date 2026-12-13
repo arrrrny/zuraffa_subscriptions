@@ -14,6 +14,14 @@
   `fromTrusted`, `fromWire`/`toWire` and no `*.g.dart` parts; the
   json_serializable pipeline is removed.
 
+### Notes
+
+- `zorphy_annotation` is declared `^3.7.0` but held at 3.6.0 through
+  `dependency_overrides` in this repo until arrrrny/zuraffa#2440 ships
+  regenerated output for `zuraffa_core` 8. Consumers do not inherit
+  overrides: resolving 3.7.0 against this generated code hits that
+  incompatibility, so the publish waits on the upstream fix.
+
 ## 7.6.1 - 2026-11-20
 
 - Fleet alignment to 7.6.1 and pub.dev 160/160 pana compliance.

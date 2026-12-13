@@ -184,6 +184,59 @@ void main() {
       expect(entitlements!.first.state, EntitlementState.gracePeriod);
     });
 
+    test('pending is preserved verbatim, never clock-derived', () async {
+      final store = storeWithCatalog();
+      final subs = SubscriptionService(store: store, now: () => 5_000);
+
+      // A pending store outcome (Ask to Buy, SCA retry) can still carry
+      // the subscription's future expiry; it must stay pending and not
+      // gate until the store resolves it.
+      store.setNextPurchase(
+        const StorePurchase(
+          transactionId: 'txn-pending-future',
+          productId: 'pro.monthly',
+          state: PurchaseState.pending,
+          purchasedAt: 0,
+          expiresAt: 10_000,
+        ),
+      );
+      await subs.purchase(PurchaseRequest(productId: 'pro.monthly'), context);
+
+      final entitlements = (await subs.entitlementsFor(
+        'txn-pending-future',
+        context,
+      )).valueOrNull;
+      expect(entitlements!.single.state, EntitlementState.pending);
+      expect(
+        (await subs.hasEntitlement(
+          'txn-pending-future',
+          'pro.monthly',
+          context,
+        )).valueOrNull,
+        isFalse,
+      );
+
+      // The stale direction is equally unresolved: a past expiry stays
+      // pending instead of becoming gracePeriod/expired.
+      final stale = SubscriptionService(store: store, now: () => 10_000_000);
+      store.setNextPurchase(
+        const StorePurchase(
+          transactionId: 'txn-pending-stale',
+          productId: 'pro.monthly',
+          state: PurchaseState.pending,
+          purchasedAt: 0,
+          expiresAt: 10_000,
+        ),
+      );
+      await stale.purchase(PurchaseRequest(productId: 'pro.monthly'), context);
+      final staleEntitlements = (await stale.entitlementsFor(
+        'txn-pending-stale',
+        context,
+        gracePeriod: Duration.zero,
+      )).valueOrNull;
+      expect(staleEntitlements!.single.state, EntitlementState.pending);
+    });
+
     test('past the grace window: expired', () async {
       final store = storeWithCatalog();
       final subs = SubscriptionService(store: store, now: () => 10_000_000);

@@ -92,8 +92,8 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
   @override
   void initState() {
     super.initState();
-    _subs = widget.service ?? SubscriptionService(store: widget.store);
     _store = widget.store ?? InMemorySubscriptionStore();
+    _subs = widget.service ?? SubscriptionService(store: _store);
     _refreshCatalog();
     _refreshSnapshot();
   }

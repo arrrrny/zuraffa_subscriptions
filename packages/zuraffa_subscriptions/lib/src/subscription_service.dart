@@ -205,9 +205,15 @@ class SubscriptionService {
     int stamp,
     Duration gracePeriod,
   ) {
-    // Revoked is preserved verbatim — clock math never re-activates or
-    // expires a revoked entitlement (spec 001 FR-005/FR-006).
-    if (entitlement.state == EntitlementState.revoked) return entitlement;
+    // Revoked and pending are preserved verbatim: clock math never
+    // re-activates or expires a state the store has not resolved yet
+    // (spec 001 FR-005/FR-006) — a pending purchase (Ask to Buy, SCA
+    // retry) may still carry the subscription's future expiry, and must
+    // never gate until the store resolves it.
+    if (entitlement.state == EntitlementState.revoked ||
+        entitlement.state == EntitlementState.pending) {
+      return entitlement;
+    }
     final expiresAt = entitlement.expiresAt;
     if (expiresAt == null) return entitlement;
     if (stamp < expiresAt) {

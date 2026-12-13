@@ -67,14 +67,10 @@ Future<bool> subject_u9() async {
   );
   final snapshotBack = EntitlementSnapshot.fromWire(snapshot.toWire())
       .getOrThrow();
-  // The snapshot round-trips every FIELD; the generated equality compares
-  // list fields by identity, so the nested entitlements compare
-  // element-wise (the documented raw entity contract — scalar-field
-  // entities above pin whole-object field equality).
-  expect(snapshotBack.id, snapshot.id);
-  expect(snapshotBack.userId, snapshot.userId);
-  expect(snapshotBack.generatedAt, snapshot.generatedAt);
-  expect(snapshotBack.entitlements, hasLength(1));
+  // The snapshot round-trips whole: the regenerated entity compares list
+  // fields with ZorphyCollections.equals/hash, so the nested entitlements
+  // are equal by value and the round-trip asserts object equality directly.
+  expect(snapshotBack, snapshot, reason: 'EntitlementSnapshot round-trips');
   expect(snapshotBack.entitlements.single, entitlement);
   expect(snapshot.copyWith(generatedAt: 4000).generatedAt, 4000);
   return true;
