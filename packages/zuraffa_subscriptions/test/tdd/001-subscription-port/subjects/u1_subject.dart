@@ -15,9 +15,12 @@
 library;
 
 import 'package:test/test.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
 
-Product _product(String id) => Product(
+import '../../../support/result_x.dart';
+
+Product _product(String id) => Product.fromTrusted(
   id: id,
   storeId: id,
   title: 'Pro $id',
@@ -30,13 +33,14 @@ Product _product(String id) => Product(
 /// Subject for behavior U1 — declared contract:
 /// `products(List<String>) -> List<Product>`.
 Future<Object?> subject_u1(List<String> productIds) async {
+  final context = ZfaContext.root();
   final subs = SubscriptionService(
     store: InMemorySubscriptionStore(
       products: [_product('pro.monthly'), _product('boost.one')],
     ),
   );
 
-  final products = await subs.products(productIds);
+  final products = (await subs.products(productIds, context)).unwrapped;
 
   // Request order preserved; unknown ids absent; the full entity travels.
   expect(products.map((p) => p.storeId).toList(), ['boost.one', 'pro.monthly']);

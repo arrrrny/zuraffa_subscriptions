@@ -1,3 +1,5 @@
+import 'package:zuraffa_core/zuraffa_core.dart';
+
 import '../../domain/entities/enums/purchase_state.dart';
 import '../../domain/entities/product/product.dart';
 import '../../domain/store/subscription_store.dart';
@@ -11,7 +13,7 @@ class InMemorySubscriptionStore implements SubscriptionStorePort {
   final List<StorePurchase> ownedPurchases = [];
 
   /// The outcome the next [purchase] resolves with, or a
-  /// [SubscriptionException] to throw.
+  /// [SubscriptionException] to fail with.
   Object /* StorePurchase | SubscriptionException */ nextOutcome;
 
   /// Purchases finished via [finishPurchase].
@@ -37,7 +39,7 @@ class InMemorySubscriptionStore implements SubscriptionStorePort {
     nextOutcome = purchase;
   }
 
-  /// Scripting: the next purchase throws [exception].
+  /// Scripting: the next purchase fails with [exception].
   void setNextError(SubscriptionException exception) {
     nextOutcome = exception;
   }
@@ -48,36 +50,60 @@ class InMemorySubscriptionStore implements SubscriptionStorePort {
   }
 
   @override
-  Future<List<Product>> fetchProducts(List<String> productIds) async {
-    return [
+  Future<Result<List<Product>, AppFailure>> fetchProducts(
+    List<String> productIds,
+    ZfaContext context,
+  ) async {
+    final abort = context.abortFailure;
+    if (abort != null) return Err(abort);
+    return Ok([
       for (final id in productIds)
         if (catalog[id] != null) catalog[id]!,
-    ];
+    ]);
   }
 
   @override
-  Future<StorePurchase> purchase(PurchaseRequest request) async {
+  Future<Result<StorePurchase, AppFailure>> purchase(
+    PurchaseRequest request,
+    ZfaContext context,
+  ) async {
+    final abort = context.abortFailure;
+    if (abort != null) return Err(abort);
     if (catalog[request.productId] == null) {
-      throw SubscriptionException.productUnavailable(request.productId);
+      return Err(
+        SubscriptionException.productUnavailable(request.productId)
+            .toAppFailure(),
+      );
     }
     final outcome = nextOutcome;
     nextOutcome = unscriptedOutcome;
     if (outcome is SubscriptionException) {
-      throw outcome;
+      return Err(outcome.toAppFailure());
     }
     final purchase = outcome as StorePurchase;
     ownedPurchases.add(purchase);
-    return purchase;
+    return Ok(purchase);
   }
 
   @override
-  Future<List<StorePurchase>> restore() async =>
-      List.unmodifiable(ownedPurchases);
+  Future<Result<List<StorePurchase>, AppFailure>> restore(
+    ZfaContext context,
+  ) async {
+    final abort = context.abortFailure;
+    if (abort != null) return Err(abort);
+    return Ok(List.unmodifiable(ownedPurchases));
+  }
 
   @override
-  Future<void> finishPurchase(String transactionId) async {
+  Future<Result<void, AppFailure>> finishPurchase(
+    String transactionId,
+    ZfaContext context,
+  ) async {
+    final abort = context.abortFailure;
+    if (abort != null) return Err(abort);
     if (!finished.contains(transactionId)) {
       finished.add(transactionId);
     }
+    return const Ok<void, AppFailure>(null);
   }
 }

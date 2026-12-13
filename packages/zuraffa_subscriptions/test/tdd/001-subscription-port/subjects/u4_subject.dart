@@ -3,20 +3,18 @@
 //
 // behavior_id: U4
 // source_criterion: FR-004, SubscriptionService.restoreFor
-// description: `SubscriptionService.restoreFor(userId)` MUST return the store's
-//
-// Hand-implemented against the DECLARED contract
-// `restoreFor(String) -> List<StorePurchase>`: restored purchases
-// (re)grant one entitlement each under the passed userId, and a store
-// outcome already reported as expired maps to EntitlementState.expired,
-// never pending.
+// description: `SubscriptionService.restoreFor` MUST re-grant restored
+// purchases to the user.
 // ignore_for_file: non_constant_identifier_names
 library;
 
 import 'package:test/test.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
 
-Product _product(String id) => Product(
+import '../../../support/result_x.dart';
+
+Product _product(String id) => Product.fromTrusted(
   id: id,
   storeId: id,
   title: 'Pro $id',
@@ -29,6 +27,7 @@ Product _product(String id) => Product(
 /// Subject for behavior U4 — declared contract:
 /// `restoreFor(String) -> List<StorePurchase>`.
 Future<Object?> subject_u4(String userId) async {
+  final context = ZfaContext.root();
   final store = InMemorySubscriptionStore(
     products: [_product('pro.monthly'), _product('boost.one')],
   );
@@ -53,10 +52,10 @@ Future<Object?> subject_u4(String userId) async {
       ),
     );
 
-  final restored = await subs.restoreFor(userId);
+  final restored = (await subs.restoreFor(userId, context)).unwrapped;
   expect(restored, hasLength(2));
 
-  final entitlements = await subs.entitlementsFor(userId);
+  final entitlements = (await subs.entitlementsFor(userId, context)).unwrapped;
   expect(entitlements, hasLength(2));
   final byProduct = {for (final e in entitlements) e.productId: e};
   expect(byProduct['pro.monthly']!.state, EntitlementState.active);

@@ -1,11 +1,13 @@
-import 'package:get_it/get_it.dart';
 import 'package:test/test.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
 
 /// Spec `001-entitlements` — purchase→entitlement mapping, restore,
 /// state derivation (active/grace/expired), snapshots, store errors.
 void main() {
-  Product product(String id) => Product(
+  final context = ZfaContext.root();
+
+  Product product(String id) => Product.fromTrusted(
     id: id,
     storeId: id,
     title: 'Pro $id',
@@ -23,8 +25,11 @@ void main() {
     test('fetches the catalog; unknown ids are absent', () async {
       final subs = SubscriptionService(store: storeWithCatalog());
 
-      final products = await subs.products(['pro.monthly', 'nope']);
-      expect(products.map((p) => p.storeId), ['pro.monthly']);
+      final products = (await subs.products([
+        'pro.monthly',
+        'nope',
+      ], context)).valueOrNull;
+      expect(products!.map((p) => p.storeId), ['pro.monthly']);
     });
   });
 
@@ -34,28 +39,33 @@ void main() {
       final subs = SubscriptionService(store: store);
       const userId = 'u-1';
 
-      final purchase = await subs.purchase(
+      final purchase = (await subs.purchase(
         PurchaseRequest(productId: 'pro.monthly', appAccountUserId: userId),
-      );
+        context,
+      )).valueOrNull;
 
-      expect(purchase.state, PurchaseState.purchased);
+      expect(purchase!.state, PurchaseState.purchased);
       // The purchase is attributed to the request's app account
       // (spec 001-subscription-port FR-002).
-      final entitlements = await subs.entitlementsFor(userId);
+      final entitlements = (await subs.entitlementsFor(
+        userId,
+        context,
+      )).valueOrNull;
       expect(entitlements, hasLength(1));
-      expect(entitlements.first.state, EntitlementState.active);
+      expect(entitlements!.first.state, EntitlementState.active);
       expect(entitlements.first.productId, 'pro.monthly');
     });
 
     test('finishPurchase acknowledges exactly once', () async {
       final store = storeWithCatalog();
       final subs = SubscriptionService(store: store);
-      final purchase = await subs.purchase(
+      final purchase = (await subs.purchase(
         PurchaseRequest(productId: 'pro.monthly'),
-      );
+        context,
+      )).valueOrNull!;
 
-      await subs.finishPurchase(purchase);
-      await subs.finishPurchase(purchase);
+      await subs.finishPurchase(purchase, context);
+      await subs.finishPurchase(purchase, context);
       expect(store.finished, [
         purchase.transactionId,
       ], reason: 'finishing is idempotent');
@@ -64,14 +74,16 @@ void main() {
     test('an unavailable product is a typed error', () async {
       final subs = SubscriptionService(store: storeWithCatalog());
 
-      await expectLater(
-        subs.purchase(PurchaseRequest(productId: 'ghost.product')),
-        throwsA(
-          isA<SubscriptionException>().having(
-            (e) => e.code,
-            'code',
-            'product_unavailable',
-          ),
+      final result = await subs.purchase(
+        PurchaseRequest(productId: 'ghost.product'),
+        context,
+      );
+      expect(
+        result.errorOrNull,
+        isA<NotFoundFailure>().having(
+          (e) => e.code,
+          'code',
+          'product_unavailable',
         ),
       );
     });
@@ -81,17 +93,18 @@ void main() {
         ..setNextError(SubscriptionException.cancelled());
       final subs = SubscriptionService(store: store);
 
-      await expectLater(
-        subs.purchase(PurchaseRequest(productId: 'pro.monthly')),
-        throwsA(
-          isA<SubscriptionException>().having(
-            (e) => e.code,
-            'code',
-            'cancelled',
-          ),
-        ),
+      final result = await subs.purchase(
+        PurchaseRequest(productId: 'pro.monthly'),
+        context,
       );
-      expect(await subs.entitlementsFor('anyone'), isEmpty);
+      expect(
+        result.errorOrNull,
+        isA<CancelledFailure>().having((e) => e.code, 'code', 'cancelled'),
+      );
+      expect(
+        (await subs.entitlementsFor('anyone', context)).valueOrNull,
+        isEmpty,
+      );
     });
   });
 
@@ -109,11 +122,17 @@ void main() {
         );
       final subs = SubscriptionService(store: store, now: () => 1_000);
 
-      final restored = await subs.restoreFor('u-restore');
+      final restored = (await subs.restoreFor(
+        'u-restore',
+        context,
+      )).valueOrNull;
 
       expect(restored, hasLength(1));
-      final entitlements = await subs.entitlementsFor('u-restore');
-      expect(entitlements.first.productId, 'pro.monthly');
+      final entitlements = (await subs.entitlementsFor(
+        'u-restore',
+        context,
+      )).valueOrNull;
+      expect(entitlements!.first.productId, 'pro.monthly');
       expect(entitlements.first.state, EntitlementState.active);
     });
   });
@@ -133,10 +152,13 @@ void main() {
           expiresAt: 10_000,
         ),
       );
-      await subs.purchase(PurchaseRequest(productId: 'pro.monthly'));
+      await subs.purchase(PurchaseRequest(productId: 'pro.monthly'), context);
 
-      final entitlements = await subs.entitlementsFor('txn-1');
-      expect(entitlements.first.state, EntitlementState.active);
+      final entitlements = (await subs.entitlementsFor(
+        'txn-1',
+        context,
+      )).valueOrNull;
+      expect(entitlements!.first.state, EntitlementState.active);
     });
 
     test('after expiry but within grace: gracePeriod', () async {
@@ -152,11 +174,67 @@ void main() {
           expiresAt: 10_000,
         ),
       );
-      await subs.purchase(PurchaseRequest(productId: 'pro.monthly'));
+      await subs.purchase(PurchaseRequest(productId: 'pro.monthly'), context);
 
       // 2s past expiry < default 3-day grace.
-      final entitlements = await subs.entitlementsFor('txn-2');
-      expect(entitlements.first.state, EntitlementState.gracePeriod);
+      final entitlements = (await subs.entitlementsFor(
+        'txn-2',
+        context,
+      )).valueOrNull;
+      expect(entitlements!.first.state, EntitlementState.gracePeriod);
+    });
+
+    test('pending is preserved verbatim, never clock-derived', () async {
+      final store = storeWithCatalog();
+      final subs = SubscriptionService(store: store, now: () => 5_000);
+
+      // A pending store outcome (Ask to Buy, SCA retry) can still carry
+      // the subscription's future expiry; it must stay pending and not
+      // gate until the store resolves it.
+      store.setNextPurchase(
+        const StorePurchase(
+          transactionId: 'txn-pending-future',
+          productId: 'pro.monthly',
+          state: PurchaseState.pending,
+          purchasedAt: 0,
+          expiresAt: 10_000,
+        ),
+      );
+      await subs.purchase(PurchaseRequest(productId: 'pro.monthly'), context);
+
+      final entitlements = (await subs.entitlementsFor(
+        'txn-pending-future',
+        context,
+      )).valueOrNull;
+      expect(entitlements!.single.state, EntitlementState.pending);
+      expect(
+        (await subs.hasEntitlement(
+          'txn-pending-future',
+          'pro.monthly',
+          context,
+        )).valueOrNull,
+        isFalse,
+      );
+
+      // The stale direction is equally unresolved: a past expiry stays
+      // pending instead of becoming gracePeriod/expired.
+      final stale = SubscriptionService(store: store, now: () => 10_000_000);
+      store.setNextPurchase(
+        const StorePurchase(
+          transactionId: 'txn-pending-stale',
+          productId: 'pro.monthly',
+          state: PurchaseState.pending,
+          purchasedAt: 0,
+          expiresAt: 10_000,
+        ),
+      );
+      await stale.purchase(PurchaseRequest(productId: 'pro.monthly'), context);
+      final staleEntitlements = (await stale.entitlementsFor(
+        'txn-pending-stale',
+        context,
+        gracePeriod: Duration.zero,
+      )).valueOrNull;
+      expect(staleEntitlements!.single.state, EntitlementState.pending);
     });
 
     test('past the grace window: expired', () async {
@@ -172,15 +250,16 @@ void main() {
           expiresAt: 10_000,
         ),
       );
-      await subs.purchase(PurchaseRequest(productId: 'pro.monthly'));
+      await subs.purchase(PurchaseRequest(productId: 'pro.monthly'), context);
 
       // The default 3-day grace swallows a 10s-late check; a zero grace
       // derives expired immediately past expiry.
-      final entitlements = await subs.entitlementsFor(
+      final entitlements = (await subs.entitlementsFor(
         'txn-3',
+        context,
         gracePeriod: Duration.zero,
-      );
-      expect(entitlements.first.state, EntitlementState.expired);
+      )).valueOrNull;
+      expect(entitlements!.first.state, EntitlementState.expired);
     });
   });
 
@@ -201,11 +280,29 @@ void main() {
       );
       await subs.purchase(
         PurchaseRequest(productId: 'pro.monthly', appAccountUserId: 'u-gate'),
+        context,
       );
 
-      expect(await subs.hasEntitlement('u-gate', 'pro.monthly'), isTrue);
-      expect(await subs.hasEntitlement('u-gate', 'boost.one'), isFalse);
-      expect(await subs.hasEntitlement('nobody', 'pro.monthly'), isFalse);
+      expect(
+        (await subs.hasEntitlement(
+          'u-gate',
+          'pro.monthly',
+          context,
+        )).valueOrNull,
+        isTrue,
+      );
+      expect(
+        (await subs.hasEntitlement('u-gate', 'boost.one', context)).valueOrNull,
+        isFalse,
+      );
+      expect(
+        (await subs.hasEntitlement(
+          'nobody',
+          'pro.monthly',
+          context,
+        )).valueOrNull,
+        isFalse,
+      );
     });
 
     test(
@@ -223,10 +320,13 @@ void main() {
             expiresAt: 9_000_000_000_000,
           ),
         );
-        await subs.purchase(PurchaseRequest(productId: 'pro.monthly'));
+        await subs.purchase(PurchaseRequest(productId: 'pro.monthly'), context);
 
-        final snapshot = await subs.snapshotFor('txn-snap');
-        expect(snapshot.userId, 'txn-snap');
+        final snapshot = (await subs.snapshotFor(
+          'txn-snap',
+          context,
+        )).valueOrNull;
+        expect(snapshot!.userId, 'txn-snap');
         expect(snapshot.generatedAt, 1_000);
         expect(snapshot.entitlements, hasLength(1));
         expect(snapshot.activeProductIds, {'pro.monthly'});
@@ -234,18 +334,26 @@ void main() {
     );
   });
 
-  group('registerSubscriptionDependencies', () {
+  group('SubscriptionsModule', () {
     test('wires store + service with injection honored', () async {
-      final getIt = GetIt.asNewInstance();
       final custom = storeWithCatalog();
-      registerSubscriptionDependencies(getIt, store: custom);
+      final module = SubscriptionsModule(store: custom);
 
-      final service = getIt<SubscriptionService>();
+      final started = await module.start(context);
+      expect(started.isOk, isTrue);
+
+      final service = module.service;
+      expect(identical(service, module.service), isTrue);
+      expect(identical(service.store, custom), isTrue);
       expect(
-        (await service.products(['pro.monthly'])),
+        (await service.products(['pro.monthly'], context)).valueOrNull,
         hasLength(1),
         reason: 'the injected store backs the service',
       );
+
+      await module.stop();
+      await module.stop();
+      expect(module.isStarted, isFalse);
     });
   });
 }

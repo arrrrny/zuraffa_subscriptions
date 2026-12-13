@@ -4,10 +4,9 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'product.zorphy.dart';
-part 'product.g.dart';
 
 /// Product entity
-@Zorphy(generateJson: true, generateCompareTo: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Product {
   String get id;
   String get storeId;

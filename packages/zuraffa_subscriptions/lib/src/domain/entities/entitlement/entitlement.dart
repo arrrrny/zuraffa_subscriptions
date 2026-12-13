@@ -2,13 +2,13 @@
 // Generated at: 2026-08-23T20:22:27.644811
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
+
 import '../enums/index.dart';
 
 part 'entitlement.zorphy.dart';
-part 'entitlement.g.dart';
 
 /// Entitlement entity
-@Zorphy(generateJson: true, generateCompareTo: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Entitlement {
   String get id;
   String get userId;

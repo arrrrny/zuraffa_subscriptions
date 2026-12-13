@@ -8,38 +8,43 @@
 // a store error).
 library;
 
-import 'package:flutter/material.dart';
-import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
 
 const _demoUser = 'demo-user';
 
 Future<void> main() async {
-  final store = InMemorySubscriptionStore(products: [
-    Product(
-      id: 'pro-monthly',
-      storeId: 'pro.monthly',
-      title: 'Pro — monthly',
-      description: 'Everything, billed monthly.',
-      priceMicros: 4990000,
-      currency: 'USD',
-      period: '1 month',
+  final store = InMemorySubscriptionStore(
+    products: [
+      Product.fromTrusted(
+        id: 'pro-monthly',
+        storeId: 'pro.monthly',
+        title: 'Pro — monthly',
+        description: 'Everything, billed monthly.',
+        priceMicros: 4990000,
+        currency: 'USD',
+        period: '1 month',
+      ),
+      Product.fromTrusted(
+        id: 'pro-yearly',
+        storeId: 'pro.yearly',
+        title: 'Pro — yearly',
+        description: 'Everything, billed yearly (2 months free).',
+        priceMicros: 49990000,
+        currency: 'USD',
+        period: '1 year',
+      ),
+    ],
+  );
+  final module = SubscriptionsModule(store: store);
+  await module.start(ZfaContext.root());
+  runApp(
+    ZuraffaSubscriptionsExampleApp(
+      initialService: module.service,
+      store: store,
     ),
-    Product(
-      id: 'pro-yearly',
-      storeId: 'pro.yearly',
-      title: 'Pro — yearly',
-      description: 'Everything, billed yearly (2 months free).',
-      priceMicros: 49990000,
-      currency: 'USD',
-      period: '1 year',
-    ),
-  ]);
-  registerSubscriptionDependencies(GetIt.instance, store: store);
-  runApp(ZuraffaSubscriptionsExampleApp(
-    initialService: SubscriptionService(store: store),
-    store: store,
-  ));
+  );
 }
 
 class ZuraffaSubscriptionsExampleApp extends StatelessWidget {
@@ -56,7 +61,10 @@ class ZuraffaSubscriptionsExampleApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'zuraffa_subscriptions example',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF7B61FF), useMaterial3: true),
+      theme: ThemeData(
+        colorSchemeSeed: const Color(0xFF7B61FF),
+        useMaterial3: true,
+      ),
       home: SubscriptionsPage(service: initialService, store: store),
     );
   }
@@ -75,6 +83,7 @@ class SubscriptionsPage extends StatefulWidget {
 class _SubscriptionsPageState extends State<SubscriptionsPage> {
   late SubscriptionService _subs;
   late InMemorySubscriptionStore _store;
+  final ZfaContext _context = ZfaContext.root();
   List<Product> _catalog = const [];
   final List<StorePurchase> _pending = [];
   EntitlementSnapshot? _snapshot;
@@ -83,66 +92,81 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
   @override
   void initState() {
     super.initState();
-    _subs = widget.service ?? GetIt.instance<SubscriptionService>();
     _store = widget.store ?? InMemorySubscriptionStore();
+    _subs = widget.service ?? SubscriptionService(store: _store);
     _refreshCatalog();
     _refreshSnapshot();
   }
 
   Future<void> _refreshCatalog() async {
-    try {
-      final products = await _subs.products(
-          ['pro.monthly', 'pro.yearly', 'missing.product']);
-      setState(() => _catalog = products);
-    } on SubscriptionException catch (error) {
-      setState(() => _error = '${error.code}: ${error.message}');
+    final result = await _subs.products([
+      'pro.monthly',
+      'pro.yearly',
+      'missing.product',
+    ], _context);
+    if (result.isErr) {
+      final failure = result.errorOrNull!;
+      setState(() => _error = '${failure.code}: ${failure.message}');
+      return;
     }
+    setState(() => _catalog = result.valueOrNull ?? const []);
   }
 
   Future<void> _refreshSnapshot() async {
-    try {
-      final snapshot = await _subs.snapshotFor(_demoUser);
-      setState(() => _snapshot = snapshot);
-    } on SubscriptionException catch (error) {
-      setState(() => _error = '${error.code}: ${error.message}');
+    final result = await _subs.snapshotFor(_demoUser, _context);
+    if (result.isErr) {
+      final failure = result.errorOrNull!;
+      setState(() => _error = '${failure.code}: ${failure.message}');
+      return;
     }
+    setState(() => _snapshot = result.valueOrNull);
   }
 
   Future<void> _purchase(Product product) async {
-    try {
-      setState(() => _error = null);
-      final purchase = await _subs.purchase(PurchaseRequest(
-        productId: product.storeId,
-        appAccountUserId: _demoUser,
-      ));
-      setState(() => _pending.add(purchase));
-      await _refreshSnapshot();
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('purchased ${product.storeId} — finish to grant')));
-    } on SubscriptionException catch (error) {
-      setState(() => _error = '${error.code}: ${error.message}');
+    setState(() => _error = null);
+    final result = await _subs.purchase(
+      PurchaseRequest(productId: product.storeId, appAccountUserId: _demoUser),
+      _context,
+    );
+    if (result.isErr) {
+      final failure = result.errorOrNull!;
+      setState(() => _error = '${failure.code}: ${failure.message}');
+      return;
     }
+    setState(() => _pending.add(result.valueOrNull!));
+    await _refreshSnapshot();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('purchased ${product.storeId} — finish to grant')),
+    );
   }
 
   Future<void> _finish(StorePurchase purchase) async {
-    try {
-      await _subs.finishPurchase(purchase);
-      setState(() => _pending.remove(purchase));
-      await _refreshSnapshot();
-    } on SubscriptionException catch (error) {
-      setState(() => _error = '${error.code}: ${error.message}');
+    final result = await _subs.finishPurchase(purchase, _context);
+    if (result.isErr) {
+      final failure = result.errorOrNull!;
+      setState(() => _error = '${failure.code}: ${failure.message}');
+      return;
     }
+    setState(() => _pending.remove(purchase));
+    await _refreshSnapshot();
   }
 
   Future<void> _restore() async {
-    final restored = await _subs.restoreFor(_demoUser);
+    final result = await _subs.restoreFor(_demoUser, _context);
+    if (result.isErr) {
+      final failure = result.errorOrNull!;
+      setState(() => _error = '${failure.code}: ${failure.message}');
+      return;
+    }
+    final restored = result.valueOrNull!;
     setState(() {
       // Dedupe by transaction id: restoring an already-pending (or
       // already-finished) purchase must not duplicate list entries.
       for (final purchase in restored) {
-        final exists = _pending
-            .any((p) => p.transactionId == purchase.transactionId);
+        final exists = _pending.any(
+          (p) => p.transactionId == purchase.transactionId,
+        );
         if (!exists) _pending.add(purchase);
       }
     });
@@ -152,20 +176,21 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
   Future<void> _simulateError() async {
     // Arm the store, then immediately attempt a purchase: the verbatim
     // store error appears in the banner without any extra steps.
-    _store.setNextError(const SubscriptionException(
-      'store_unavailable',
-      'The simulated store refused the transaction.',
-    ));
+    _store.setNextError(
+      const SubscriptionException(
+        'store_unavailable',
+        'The simulated store refused the transaction.',
+      ),
+    );
     final product = _catalog.isNotEmpty ? _catalog.first : null;
     if (product == null) {
-      setState(() => _error =
-          'store_unavailable: armed — the next purchase will fail');
+      setState(
+        () => _error = 'store_unavailable: armed — the next purchase will fail',
+      );
       return;
     }
     await _purchase(product);
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -188,8 +213,10 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Catalog (products)',
-                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'Catalog (products)',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
                   if (_catalog.isEmpty) const Text('catalog empty'),
                   for (final product in _catalog)
@@ -248,14 +275,18 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Pending purchases — finishPurchase',
-                        style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      'Pending purchases — finishPurchase',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     for (final (index, purchase) in _pending.indexed)
                       ListTile(
                         key: Key('pending-$index-${purchase.transactionId}'),
                         dense: true,
                         title: Text(purchase.productId),
-                        subtitle: Text('${purchase.state.name} · ${purchase.transactionId}'),
+                        subtitle: Text(
+                          '${purchase.state.name} · ${purchase.transactionId}',
+                        ),
                         trailing: TextButton(
                           key: Key('finish-$index-${purchase.transactionId}'),
                           onPressed: () => _finish(purchase),
@@ -273,24 +304,32 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                 key: const Key('entitlements-card'),
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Entitlements ($_demoUser)',
-                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'Entitlements ($_demoUser)',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
-                  Text('snapshot: ${_snapshot?.id ?? '-'} · '
-                      'generated ${_snapshot?.generatedAt ?? 0}'),
+                  Text(
+                    'snapshot: ${_snapshot?.id ?? '-'} · '
+                    'generated ${_snapshot?.generatedAt ?? 0}',
+                  ),
                   for (final entitlement in _snapshot?.entitlements ?? const [])
                     ListTile(
                       dense: true,
                       leading: const Icon(Icons.workspace_premium),
                       title: Text(entitlement.productId),
-                      subtitle: Text('${entitlement.state.toString().split('.').last} · '
-                          'granted ${entitlement.grantedAt}'),
+                      subtitle: Text(
+                        '${entitlement.state.toString().split('.').last} · '
+                        'granted ${entitlement.grantedAt}',
+                      ),
                     ),
                   if ((_snapshot?.entitlements.isEmpty ?? true))
                     const Text('no entitlements yet — purchase + finish above'),
                   for (final product in const ['pro.monthly', 'pro.yearly'])
                     FutureBuilder<bool>(
-                      future: _subs.hasEntitlement(_demoUser, product),
+                      future: _subs
+                          .hasEntitlement(_demoUser, product, _context)
+                          .then((result) => result.valueOrNull ?? false),
                       builder: (context, snap) => Text(
                         'hasEntitlement($product): ${snap.data ?? '…'}',
                         key: Key('has-$product'),

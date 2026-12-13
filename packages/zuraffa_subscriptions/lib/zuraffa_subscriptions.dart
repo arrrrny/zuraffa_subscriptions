@@ -8,16 +8,20 @@
 /// implement the port; the in-memory store is fully scriptable.
 ///
 /// ```dart
-/// final subs = SubscriptionService();
+/// final context = ZfaContext.root();
+/// final module = SubscriptionsModule();
+/// await module.start(context);
+/// final subs = module.service;
 /// final purchase = await subs.purchase(PurchaseRequest(
-///     productId: 'pro.monthly', appAccountUserId: userId));
-/// await subs.finishPurchase(purchase);
-/// final hasPro = await subs.hasEntitlement(userId, 'pro.monthly');
+///     productId: 'pro.monthly', appAccountUserId: userId), context);
+/// await subs.finishPurchase(purchase.valueOrNull!, context);
+/// final hasPro = await subs.hasEntitlement(userId, 'pro.monthly', context);
 /// ```
 library;
 
 export 'src/domain/store/subscription_store.dart';
 export 'src/data/store/in_memory_subscription_store.dart';
+export 'src/subscriptions_module.dart';
 export 'src/domain/entities/enums/entitlement_state.dart';
 export 'src/domain/entities/enums/purchase_state.dart';
 export 'src/domain/entities/product/product.dart';
