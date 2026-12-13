@@ -3,7 +3,8 @@ part of 'entitlement_snapshot.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class EntitlementSnapshot implements ZorphyEntityBase<String> {
+final class EntitlementSnapshot
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   EntitlementSnapshot.fromTrusted({
     required this.id,
     required this.userId,

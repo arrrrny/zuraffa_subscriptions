@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Purchase implements ZorphyEntityBase<String> {
+final class Purchase
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const Purchase.fromTrusted({
     required this.id,
     required this.productId,

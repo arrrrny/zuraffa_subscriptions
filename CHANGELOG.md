@@ -1,3 +1,9 @@
+## 8.0.0-dev.37 - 2026-12-13
+
+Dependency alignment for the zuraffa 8 baseline: `zuraffa_core ^8.0.0-dev.37`,
+`zorphy`/`zorphy_annotation ^3.8.2`. Zorphy parts regenerated against 3.8.2
+(the generated entities now implement `ZorphyBoundedWireEncodable`).
+
 ## 8.0.0-dev.34 - 2026-12-13
 
 First v8 publication of zuraffa_subscriptions on pub.dev: the Zuraffa v8 kernel
