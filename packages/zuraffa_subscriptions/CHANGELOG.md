@@ -1,3 +1,11 @@
+## 8.0.0-dev.34 - 2026-12-13
+
+First v8 publication of zuraffa_subscriptions on pub.dev: the Zuraffa v8 kernel
+migration shipped in 8.0.0-dev.33 (`zuraffa_core` 8 replaces the `zuraffa` 7.x
+dependency, `get_it` is gone, entities use Zorphy 3 archetypes with no
+`*.g.dart` parts, and `SubscriptionsModule` is the composition root). Verified
+against `zorphy_annotation` 3.8.0 with the consumer resolution.
+
 ## 8.0.0-dev.33 - 2026-12-13
 
 ### Breaking
