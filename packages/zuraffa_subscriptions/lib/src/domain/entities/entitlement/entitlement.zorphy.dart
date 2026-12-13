@@ -12,7 +12,8 @@ bool _zorphyCopyWithIdentical(Object? a, Object? b) {
   return identical(a, b);
 }
 
-final class Entitlement implements ZorphyEntityBase<String> {
+final class Entitlement
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const Entitlement.fromTrusted({
     required this.id,
     required this.userId,
