@@ -14,23 +14,21 @@
 library;
 
 import 'package:test/test.dart';
+
 import 'subjects/a1_subject.dart' as subject;
 
 void main() {
   group('A1 (AC-1)', () {
-    test(
-      'A1 — the granted entitlement is owned by the app account and `hasEntitlement` is true for that user only.',
-      () {
-        final Object? result = (() {
-          try {
-            subject.subject_a1();
-            return null;
-          } on UnimplementedError catch (error) {
-            return error;
-          }
-        })();
-        expect(result, isNot(isA<UnimplementedError>()));
-      },
-    );
+    test('A1 — the granted entitlement is owned by the app account and `hasEntitlement` is true for that user only.', () {
+      final Object? result = (() {
+        try {
+          subject.subject_a1();
+          return null;
+        } on UnimplementedError catch (error) {
+          return error;
+        }
+      })();
+      expect(result, isNot(isA<UnimplementedError>()));
+    });
   });
 }
