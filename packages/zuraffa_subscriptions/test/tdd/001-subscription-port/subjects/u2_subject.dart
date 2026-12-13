@@ -3,20 +3,18 @@
 //
 // behavior_id: U2
 // source_criterion: FR-002, SubscriptionService.purchase
-// description: `SubscriptionService.purchase` MUST map a successful store
-//
-// Hand-implemented against the DECLARED contract
-// `purchase(PurchaseRequest) -> StorePurchase`: the attributed purchase
-// grants an ACTIVE entitlement owned by the request's appAccountUserId;
-// an anonymous purchase falls back to the transaction id; a placeholder
-// product id is corrected to the request's productId.
+// description: `SubscriptionService.purchase` MUST map a store transaction
+// into a domain entitlement owned by the app account.
 // ignore_for_file: non_constant_identifier_names
 library;
 
 import 'package:test/test.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
 
-Product _product(String id) => Product(
+import '../../../support/result_x.dart';
+
+Product _product(String id) => Product.fromTrusted(
   id: id,
   storeId: id,
   title: 'Pro $id',
@@ -29,6 +27,7 @@ Product _product(String id) => Product(
 /// Subject for behavior U2 — declared contract:
 /// `purchase(PurchaseRequest) -> StorePurchase`.
 Future<Object?> subject_u2(PurchaseRequest purchaserequest) async {
+  final context = ZfaContext.root();
   final store = InMemorySubscriptionStore(
     products: [_product('pro.monthly'), _product('boost.one')],
   );
@@ -46,16 +45,19 @@ Future<Object?> subject_u2(PurchaseRequest purchaserequest) async {
       expiresAt: 1000 + 30 * 24 * 60 * 60 * 1000,
     ),
   );
-  final purchase = await subs.purchase(purchaserequest);
+  final purchase = (await subs.purchase(purchaserequest, context)).unwrapped;
   expect(purchase.transactionId, 'txn-u2');
   expect(purchase.productId, 'pro.monthly');
 
-  final granted = await subs.entitlementsFor('u-1');
+  final granted = (await subs.entitlementsFor('u-1', context)).unwrapped;
   expect(granted, hasLength(1), reason: 'the entitlement is the user\'s');
   expect(granted.single.id, 'ent-txn-u2');
   expect(granted.single.state, EntitlementState.active);
   expect(granted.single.expiresAt, 1000 + 30 * 24 * 60 * 60 * 1000);
-  expect(await subs.hasEntitlement('u-1', 'pro.monthly'), isTrue);
+  expect(
+    (await subs.hasEntitlement('u-1', 'pro.monthly', context)).unwrapped,
+    isTrue,
+  );
 
   // Anonymous: the transaction id stands in as the owner.
   store.setNextPurchase(
@@ -66,8 +68,11 @@ Future<Object?> subject_u2(PurchaseRequest purchaserequest) async {
       purchasedAt: 1000,
     ),
   );
-  await subs.purchase(const PurchaseRequest(productId: 'pro.monthly'));
-  expect(await subs.entitlementsFor('txn-anon'), hasLength(1));
+  await subs.purchase(const PurchaseRequest(productId: 'pro.monthly'), context);
+  expect(
+    (await subs.entitlementsFor('txn-anon', context)).unwrapped,
+    hasLength(1),
+  );
 
   // Placeholder product id corrected to the request's productId.
   store.setNextPurchase(
@@ -78,9 +83,10 @@ Future<Object?> subject_u2(PurchaseRequest purchaserequest) async {
       purchasedAt: 1000,
     ),
   );
-  final corrected = await subs.purchase(
+  final corrected = (await subs.purchase(
     const PurchaseRequest(productId: 'boost.one'),
-  );
+    context,
+  )).unwrapped;
   expect(corrected.productId, 'boost.one');
   return purchase;
 }

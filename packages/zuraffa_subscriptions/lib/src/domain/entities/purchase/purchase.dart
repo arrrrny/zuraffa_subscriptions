@@ -2,13 +2,13 @@
 // Generated at: 2026-08-23T20:22:09.870347
 
 import 'package:zorphy_annotation/zorphy_annotation.dart';
+
 import '../enums/index.dart';
 
 part 'purchase.zorphy.dart';
-part 'purchase.g.dart';
 
 /// Purchase entity
-@Zorphy(generateJson: true, generateCompareTo: true)
+@ZorphyEntity(principalKey: #id)
 abstract class $Purchase {
   String get id;
   String get productId;

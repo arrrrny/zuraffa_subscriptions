@@ -4,19 +4,15 @@
 // behavior_id: U11
 // source_criterion: FR-011, InMemorySubscriptionStore.purchase
 // description: The `InMemorySubscriptionStore` default MUST honor: catalog
-//
-// Hand-implemented against the DECLARED contract
-// `purchase(PurchaseRequest) -> StorePurchase`: catalog gating raises the
-// typed product_unavailable, outcome scripting is consumed exactly once,
-// restore returns an unmodifiable view of accumulated purchases, and the
-// finish log is idempotent. Returns the default scripted outcome.
+// gating, once-only scripting, restore view and idempotent finish.
 // ignore_for_file: non_constant_identifier_names
 library;
 
 import 'package:test/test.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
 
-Product _product(String id) => Product(
+Product _product(String id) => Product.fromTrusted(
   id: id,
   storeId: id,
   title: 'Pro $id',
@@ -27,34 +23,27 @@ Product _product(String id) => Product(
 );
 
 /// Subject for behavior U11 — declared contract:
-/// `purchase(PurchaseRequest) -> StorePurchase`.
+/// `InMemorySubscriptionStore.purchase -> Result<StorePurchase, AppFailure>`.
 Future<Object?> subject_u11(PurchaseRequest request) async {
+  final context = ZfaContext.root();
   final store = InMemorySubscriptionStore(products: [_product('pro.monthly')]);
 
-  // Catalog gating: an id outside the catalog raises the typed error.
-  await expectLater(
-    store.purchase(request),
-    throwsA(
-      isA<SubscriptionException>().having(
-        (e) => e.code,
-        'code',
-        'product_unavailable',
-      ),
-    ),
-  );
+  // Catalog gating: an id outside the catalog answers a typed failure.
+  final unavailable = await store.purchase(request, context);
+  expect(unavailable.errorOrNull?.code, 'product_unavailable');
 
   // Exactly-once scripting: the scripted error is consumed by ONE call,
   // then the default outcome stands.
   store.setNextError(SubscriptionException.cancelled());
-  await expectLater(
-    store.purchase(const PurchaseRequest(productId: 'pro.monthly')),
-    throwsA(
-      isA<SubscriptionException>().having((e) => e.code, 'code', 'cancelled'),
-    ),
-  );
-  final defaultOutcome = await store.purchase(
+  final scripted = await store.purchase(
     const PurchaseRequest(productId: 'pro.monthly'),
+    context,
   );
+  expect(scripted.errorOrNull?.code, 'cancelled');
+  final defaultOutcome = (await store.purchase(
+    const PurchaseRequest(productId: 'pro.monthly'),
+    context,
+  )).valueOrNull!;
   expect(
     defaultOutcome.transactionId,
     'txn-default',
@@ -79,7 +68,7 @@ Future<Object?> subject_u11(PurchaseRequest request) async {
         purchasedAt: 0,
       ),
     );
-  final restored = await store.restore();
+  final restored = (await store.restore(context)).valueOrNull!;
   // The default outcome purchase above accumulated too (owned =
   // restored/purchased), so the view carries all three.
   expect(restored, hasLength(3));
@@ -97,8 +86,8 @@ Future<Object?> subject_u11(PurchaseRequest request) async {
   );
 
   // The finish log is idempotent at the port level.
-  await store.finishPurchase('txn-11a');
-  await store.finishPurchase('txn-11a');
+  await store.finishPurchase('txn-11a', context);
+  await store.finishPurchase('txn-11a', context);
   expect(store.finished, ['txn-11a']);
   return defaultOutcome;
 }

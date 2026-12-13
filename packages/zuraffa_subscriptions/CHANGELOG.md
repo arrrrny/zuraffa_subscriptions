@@ -1,3 +1,19 @@
+## 8.0.0-dev.33 - 2026-12-13
+
+### Breaking
+
+- Migrate to the Zuraffa v8 kernel: `zuraffa_core: ^8.0.0-dev.33` replaces the
+  `zuraffa` 7.x dependency and `get_it` is gone. The composition root is now
+  `SubscriptionsModule implements ZfaModule` (descriptors, configure, start,
+  idempotent stop), composed by the host's bootstrap.
+- `SubscriptionStorePort` is a v8 capability port: every method takes a
+  trailing `ZfaContext` and answers `Result<T, AppFailure>`.
+  `SubscriptionService` follows the same contract, and its methods return
+  typed failures instead of leaking store exceptions.
+- Entities move to the Zorphy 3 archetypes (`@ZorphyEntity`) with
+  `fromTrusted`, `fromWire`/`toWire` and no `*.g.dart` parts; the
+  json_serializable pipeline is removed.
+
 ## 7.6.1 - 2026-11-20
 
 - Fleet alignment to 7.6.1 and pub.dev 160/160 pana compliance.

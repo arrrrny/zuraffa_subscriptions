@@ -3,19 +3,18 @@
 //
 // behavior_id: U6
 // source_criterion: FR-006, SubscriptionService.hasEntitlement
-// description: The `PurchaseState` enum MUST gain a `revoked` value and a store
-//
-// Hand-implemented against the DECLARED contract
-// `hasEntitlement(String, String) -> bool`: a store outcome with state
-// revoked maps to EntitlementState.revoked, is preserved verbatim by
-// clock derivation (past any expiry), and never gates.
+// description: `SubscriptionService.hasEntitlement` MUST gate on derived
+// state, preserving a revoked outcome verbatim.
 // ignore_for_file: non_constant_identifier_names
 library;
 
 import 'package:test/test.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
 
-Product _product(String id) => Product(
+import '../../../support/result_x.dart';
+
+Product _product(String id) => Product.fromTrusted(
   id: id,
   storeId: id,
   title: 'Pro $id',
@@ -28,6 +27,7 @@ Product _product(String id) => Product(
 /// Subject for behavior U6 — declared contract:
 /// `hasEntitlement(String, String) -> bool`.
 Future<bool> subject_u6(String userId, String productId) async {
+  final context = ZfaContext.root();
   var clock = 1000;
   final store = InMemorySubscriptionStore(products: [_product(productId)]);
   final subs = SubscriptionService(store: store, now: () => clock);
@@ -44,9 +44,10 @@ Future<bool> subject_u6(String userId, String productId) async {
   );
   await subs.purchase(
     PurchaseRequest(productId: productId, appAccountUserId: userId),
+    context,
   );
 
-  final entitlements = await subs.entitlementsFor(userId);
+  final entitlements = (await subs.entitlementsFor(userId, context)).unwrapped;
   expect(
     entitlements.single.state,
     EntitlementState.revoked,
@@ -56,7 +57,7 @@ Future<bool> subject_u6(String userId, String productId) async {
   // Preserved verbatim: past expiry the state is STILL revoked — clock
   // math never re-derives it to grace or expired.
   clock = 9000 + 400 * 24 * 60 * 60 * 1000;
-  final farFuture = await subs.entitlementsFor(userId);
+  final farFuture = (await subs.entitlementsFor(userId, context)).unwrapped;
   expect(
     farFuture.single.state,
     EntitlementState.revoked,
@@ -64,9 +65,9 @@ Future<bool> subject_u6(String userId, String productId) async {
   );
 
   // The snapshot excludes it from the active product ids.
-  final snapshot = await subs.snapshotFor(userId);
+  final snapshot = (await subs.snapshotFor(userId, context)).unwrapped;
   expect(snapshot.activeProductIds, isEmpty);
 
   // And the gate stays shut.
-  return subs.hasEntitlement(userId, productId);
+  return (await subs.hasEntitlement(userId, productId, context)).unwrapped;
 }

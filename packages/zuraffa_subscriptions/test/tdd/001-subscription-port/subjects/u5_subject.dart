@@ -3,21 +3,18 @@
 //
 // behavior_id: U5
 // source_criterion: FR-005, SubscriptionService.entitlementsFor
-// description: Entitlement state derivation against the injectable clock MUST
-//
-// Hand-implemented against the DECLARED contract
-// `entitlementsFor(String) -> List<Entitlement>`: before expiresAt reads
-// active; at expiresAt (inclusive) through the grace window (exclusive)
-// reads gracePeriod; past it reads expired; a custom window is honored;
-// a null expiry is never clock-derived; and a revoked entitlement is
-// preserved verbatim.
+// description: `SubscriptionService.entitlementsFor` MUST re-derive state
+// against the clock (active → grace → expired).
 // ignore_for_file: non_constant_identifier_names
 library;
 
 import 'package:test/test.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
 
-Product _product(String id) => Product(
+import '../../../support/result_x.dart';
+
+Product _product(String id) => Product.fromTrusted(
   id: id,
   storeId: id,
   title: 'Pro $id',
@@ -30,6 +27,7 @@ Product _product(String id) => Product(
 /// Subject for behavior U5 — declared contract:
 /// `entitlementsFor(String) -> List<Entitlement>`.
 Future<Object?> subject_u5(String userId) async {
+  final context = ZfaContext.root();
   const day = 24 * 60 * 60 * 1000;
   var clock = 1000;
   final store = InMemorySubscriptionStore(
@@ -49,10 +47,14 @@ Future<Object?> subject_u5(String userId) async {
   );
   await subs.purchase(
     PurchaseRequest(productId: 'pro.monthly', appAccountUserId: userId),
+    context,
   );
   Future<EntitlementState> stateAt(int stamp) async {
     clock = stamp;
-    final entitlements = await subs.entitlementsFor(userId);
+    final entitlements = (await subs.entitlementsFor(
+      userId,
+      context,
+    )).unwrapped;
     expect(entitlements, hasLength(1));
     return entitlements.single.state;
   }
@@ -85,10 +87,11 @@ Future<Object?> subject_u5(String userId) async {
 
   // A custom (zero) window derives expired immediately past expiry.
   clock = 10000;
-  final zeroGrace = await subs.entitlementsFor(
+  final zeroGrace = (await subs.entitlementsFor(
     userId,
+    context,
     gracePeriod: Duration.zero,
-  );
+  )).unwrapped;
   expect(zeroGrace.single.state, EntitlementState.expired);
 
   // A null expiry is never clock-derived: the stored state stands.
@@ -102,9 +105,10 @@ Future<Object?> subject_u5(String userId) async {
   );
   await subs.purchase(
     PurchaseRequest(productId: 'boost.one', appAccountUserId: userId),
+    context,
   );
   clock = 10000 + 400 * day;
-  final neverExpiring = await subs.entitlementsFor(userId);
+  final neverExpiring = (await subs.entitlementsFor(userId, context)).unwrapped;
   expect(
     neverExpiring.firstWhere((e) => e.productId == 'boost.one').state,
     EntitlementState.active,

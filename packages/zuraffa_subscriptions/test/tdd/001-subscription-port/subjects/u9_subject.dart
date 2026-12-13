@@ -2,13 +2,9 @@
 // + issue #1259 contract derivation).
 //
 // behavior_id: U9
-// source_criterion: FR-009, Entities.roundTrip
-// description: The generated entities (`Product`, `Purchase`, `Entitlement`,
-//
-// Hand-implemented against the DECLARED contract `roundTrip() -> bool`:
-// every generated entity round-trips toJson → fromJson preserving every
-// field, copyWith replaces only the given fields, and equality is
-// field-based. Returns the round-trip verdict as the declared outcome.
+// source_criterion: FR-009, entity wire round-trip
+// description: every entity MUST round-trip its wire codec, copyWith and
+// equality.
 // ignore_for_file: non_constant_identifier_names
 library;
 
@@ -18,7 +14,7 @@ import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
 /// Subject for behavior U9 — declared contract: `roundTrip() -> bool`.
 Future<bool> subject_u9() async {
   // Product: round-trip, copyWith, equality.
-  final product = Product(
+  final product = Product.fromTrusted(
     id: 'pro',
     storeId: 'pro.monthly',
     title: 'Pro',
@@ -27,7 +23,7 @@ Future<bool> subject_u9() async {
     currency: 'USD',
     period: 'P1M',
   );
-  final productBack = Product.fromJson(product.toJson());
+  final productBack = Product.fromWire(product.toWire()).getOrThrow();
   expect(productBack, product, reason: 'Product round-trips');
   expect(product.priceMicros, 4990000);
   final rePriced = product.copyWith(priceMicros: 9990000);
@@ -36,7 +32,7 @@ Future<bool> subject_u9() async {
   expect(product, isNot(rePriced), reason: 'equality is field-based');
 
   // Purchase.
-  final purchase = Purchase(
+  final purchase = Purchase.fromTrusted(
     id: 'p1',
     productId: 'pro.monthly',
     state: PurchaseState.purchased,
@@ -44,12 +40,12 @@ Future<bool> subject_u9() async {
     expiresAt: 2000,
     userId: 'u-9',
   );
-  final purchaseBack = Purchase.fromJson(purchase.toJson());
+  final purchaseBack = Purchase.fromWire(purchase.toWire()).getOrThrow();
   expect(purchaseBack, purchase, reason: 'Purchase round-trips');
   expect(purchaseBack.expiresAt, 2000);
 
   // Entitlement.
-  final entitlement = Entitlement(
+  final entitlement = Entitlement.fromTrusted(
     id: 'ent-1',
     userId: 'u-9',
     productId: 'pro.monthly',
@@ -57,18 +53,20 @@ Future<bool> subject_u9() async {
     grantedAt: 1000,
     expiresAt: 2000,
   );
-  final entitlementBack = Entitlement.fromJson(entitlement.toJson());
+  final entitlementBack = Entitlement.fromWire(entitlement.toWire())
+      .getOrThrow();
   expect(entitlementBack, entitlement, reason: 'Entitlement round-trips');
   expect(entitlementBack.state, EntitlementState.gracePeriod);
 
-  // EntitlementSnapshot carries its nested entitlements through JSON.
-  final snapshot = EntitlementSnapshot(
+  // EntitlementSnapshot carries its nested entitlements through the wire.
+  final snapshot = EntitlementSnapshot.fromTrusted(
     id: 'snapshot-u-9',
     userId: 'u-9',
     entitlements: [entitlement],
     generatedAt: 3000,
   );
-  final snapshotBack = EntitlementSnapshot.fromJson(snapshot.toJson());
+  final snapshotBack = EntitlementSnapshot.fromWire(snapshot.toWire())
+      .getOrThrow();
   // The snapshot round-trips every FIELD; the generated equality compares
   // list fields by identity, so the nested entitlements compare
   // element-wise (the documented raw entity contract — scalar-field

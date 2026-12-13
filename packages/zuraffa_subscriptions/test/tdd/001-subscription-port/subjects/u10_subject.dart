@@ -2,37 +2,53 @@
 // + issue #1259 contract derivation).
 //
 // behavior_id: U10
-// source_criterion: FR-010, CompositionRoot.registerSubscriptionDependencies
-// description: The composition root `registerSubscriptionDependencies` MUST
+// source_criterion: FR-010, SubscriptionsModule lifecycle
+// description: The composition root `SubscriptionsModule` MUST own the
+// service lifecycle with constructor-injected ports and no service locator.
 //
 // Hand-implemented against the DECLARED contract
-// `registerSubscriptionDependencies(GetIt) -> void`: the store port and
-// the service register as lazy singletons — repeated resolution yields
-// identical instances — and an injected store is honored.
+// `SubscriptionsModule implements ZfaModule`: the injected store is what the
+// started service uses, `start` is a typed Result, and `stop` is idempotent.
 // ignore_for_file: non_constant_identifier_names
 library;
 
-import 'package:get_it/get_it.dart';
 import 'package:test/test.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_subscriptions/zuraffa_subscriptions.dart';
 
 /// Subject for behavior U10 — declared contract:
-/// `registerSubscriptionDependencies(GetIt) -> void`.
-Future<void> subject_u10(Object? getit) async {
-  final getIt = getit! as GetIt;
-  final injected = InMemorySubscriptionStore();
+/// `SubscriptionsModule implements ZfaModule`.
+Future<void> subject_u10(Object? moduleArg) async {
+  final module = moduleArg! as SubscriptionsModule;
+  final injected = module.store;
+  final context = ZfaContext.root();
 
-  registerSubscriptionDependencies(getIt, store: injected);
-
-  // Lazy singletons: repeated resolution yields identical instances.
-  final service = getIt<SubscriptionService>();
-  expect(identical(service, getIt<SubscriptionService>()), isTrue);
+  // Descriptor phase: every package entity is registered by its type name.
+  final registry = ZfaTypeRegistry();
+  module.registerDescriptors(registry);
   expect(
-    identical(getIt<SubscriptionStorePort>(), getIt<SubscriptionStorePort>()),
-    isTrue,
+    registry.typeNames,
+    containsAll(['Entitlement', 'EntitlementSnapshot', 'Product', 'Purchase']),
   );
 
-  // The injected store is honored and is what the service resolves.
-  expect(identical(getIt<SubscriptionStorePort>(), injected), isTrue);
+  // Configure phase: contributes a failure classifier and nothing else.
+  final builder = ZfaBootstrapBuilder();
+  module.configure(builder);
+  expect(builder.failureClassifiers, hasLength(1));
+
+  // Start phase: typed success, then the service is live.
+  final started = await module.start(context);
+  expect(started.isOk, isTrue);
+  expect(module.isStarted, isTrue);
+
+  // Repeated resolution yields the identical instance (no locator).
+  final service = module.service;
+  expect(identical(service, module.service), isTrue);
   expect(identical(service.store, injected), isTrue);
+
+  // Stop is idempotent and releases the service at most once.
+  await module.stop();
+  await module.stop();
+  expect(module.isStarted, isFalse);
+  expect(() => module.service, throwsStateError);
 }
