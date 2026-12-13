@@ -29,9 +29,3 @@ topics:
   - entitlements
   - clean-architecture
   - zuraffa
-
-dependency_overrides:
-  # zuraffa_core 8.0.0-dev.34 emits ZorphyUnionBase subclasses without
-  # toWire, which zorphy_annotation 3.7.0 made abstract. Held at the last
-  # compatible annotation until arrrrny/zuraffa#2440 ships regenerated output.
-  zorphy_annotation: 3.6.0
