@@ -19,6 +19,10 @@ final class SubscriptionsModule extends ZfaModule {
   /// scriptable in-memory store) and an injectable clock.
   SubscriptionsModule({SubscriptionStorePort? store, int Function()? now})
     : _store = store ?? InMemorySubscriptionStore(),
+      // A field formal (`this._now`) would make the clock parameter private
+      // to this library, so the documented injection point would disappear
+      // from the public constructor.
+      // ignore: prefer_initializing_formals
       _now = now;
 
   final SubscriptionStorePort _store;

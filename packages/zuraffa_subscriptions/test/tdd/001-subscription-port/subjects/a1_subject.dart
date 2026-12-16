@@ -23,6 +23,8 @@
 // ignore_for_file: non_constant_identifier_names
 library;
 
+import 'u10_subject.dart' as anchor9;
+import 'u11_subject.dart' as anchor10;
 import 'u1_subject.dart' as anchor0;
 import 'u2_subject.dart' as anchor1;
 import 'u3_subject.dart' as anchor2;
@@ -32,8 +34,6 @@ import 'u6_subject.dart' as anchor5;
 import 'u7_subject.dart' as anchor6;
 import 'u8_subject.dart' as anchor7;
 import 'u9_subject.dart' as anchor8;
-import 'u10_subject.dart' as anchor9;
-import 'u11_subject.dart' as anchor10;
 
 /// Subject for behavior A1, composed against the
 /// feature's unit subject anchors by the generation pipeline.

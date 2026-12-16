@@ -19,13 +19,13 @@
 /// ```
 library;
 
-export 'src/domain/store/subscription_store.dart';
 export 'src/data/store/in_memory_subscription_store.dart';
-export 'src/subscriptions_module.dart';
+export 'src/domain/entities/entitlement/entitlement.dart';
+export 'src/domain/entities/entitlement_snapshot/entitlement_snapshot.dart';
 export 'src/domain/entities/enums/entitlement_state.dart';
 export 'src/domain/entities/enums/purchase_state.dart';
 export 'src/domain/entities/product/product.dart';
 export 'src/domain/entities/purchase/purchase.dart';
-export 'src/domain/entities/entitlement/entitlement.dart';
-export 'src/domain/entities/entitlement_snapshot/entitlement_snapshot.dart';
+export 'src/domain/store/subscription_store.dart';
 export 'src/subscription_service.dart';
+export 'src/subscriptions_module.dart';
