@@ -1,12 +1,12 @@
 import 'package:zuraffa_core/zuraffa_core.dart';
 
+import 'data/store/in_memory_subscription_store.dart';
 import 'domain/entities/entitlement/entitlement.dart';
 import 'domain/entities/entitlement_snapshot/entitlement_snapshot.dart';
 import 'domain/entities/enums/entitlement_state.dart';
 import 'domain/entities/enums/purchase_state.dart';
 import 'domain/entities/product/product.dart';
 import 'domain/store/subscription_store.dart';
-import 'data/store/in_memory_subscription_store.dart';
 
 export 'domain/store/subscription_store.dart';
 
