@@ -10,3 +10,4 @@ worktrees/
 
 # mutation audit reports
 mutation-test-report/
+.zread/
