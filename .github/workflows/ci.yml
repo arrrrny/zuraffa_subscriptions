@@ -6,9 +6,11 @@ name: CI
 # jobs run locally through scripts/local_ci.sh, which parses this file.
 
 on:
-  push:
-    branches: [master, main]
-  pull_request:
+  # Parked to workflow_dispatch: this repo is private and GitHub Actions is
+  # billing-blocked, so push/pull_request triggers only re-introduce a
+  # permanently red check on every PR (fleet convention, forklift#1185).
+  # scripts/local_ci.sh runs the same jobs locally.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -48,4 +50,4 @@ jobs:
         run: dart run api_summary --check
 
       - name: Mutation gate
-        run: dart run zuraffa_mutation_gate:zmutation_gate --run
+        run: dart run zuraffa_mutation_gate:zmutation_gate --run mutation-scope.xml
