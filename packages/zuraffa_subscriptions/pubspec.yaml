@@ -3,7 +3,7 @@ description: >-
   Typed in-app purchases and subscriptions for the Zuraffa ecosystem: a
   scriptable store port behind a service that maps transactions into
   derived entitlements.
-version: 8.0.0-dev.37
+version: 8.0.0-dev.45
 homepage: https://zuraffa.com
 
 environment:
@@ -31,3 +31,9 @@ topics:
   - entitlements
   - clean-architecture
   - zuraffa
+
+# Fleet dev policy: xml pinned to the latest release; sibling fleet
+# checkouts resolve not-yet-published constraints locally.
+# dependency_overrides are stripped on publish.
+dependency_overrides:
+  xml: 7.1.0
