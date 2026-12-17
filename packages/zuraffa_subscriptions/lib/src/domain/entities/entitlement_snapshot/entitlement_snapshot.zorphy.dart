@@ -1,7 +1,6 @@
 // dart format width=80
 part of 'entitlement_snapshot.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 final class EntitlementSnapshot
     implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
@@ -10,7 +9,7 @@ final class EntitlementSnapshot
     required this.userId,
     required List<Entitlement> entitlements,
     required this.generatedAt,
-  }) : entitlements = List<Entitlement>.of(entitlements);
+  }) : entitlements = List<Entitlement>.unmodifiable(entitlements);
 
   final String id;
 
@@ -392,6 +391,8 @@ final class EntitlementSnapshotPatch
       userId: this.userId.isUnchanged ? target.userId : this.userId.valueOrNull,
       entitlements: this.entitlements.isUnchanged
           ? target.entitlements
+          : this.entitlements.isDelta
+          ? this.entitlements.deltaOrNull!.apply(target.entitlements)
           : this.entitlements.valueOrNull,
       generatedAt: this.generatedAt.isUnchanged
           ? target.generatedAt
@@ -415,7 +416,21 @@ final class EntitlementSnapshotPatch
       userId: next.userId.isUnchanged ? this.userId : next.userId,
       entitlements: next.entitlements.isUnchanged
           ? this.entitlements
-          : next.entitlements,
+          : next.entitlements.isSet
+          ? next.entitlements
+          : this.entitlements.isUnchanged
+          ? next.entitlements
+          : this.entitlements.isDelta
+          ? PatchValue.delta(
+              this.entitlements.deltaOrNull!.compose(
+                next.entitlements.deltaOrNull!,
+              ),
+            )
+          : PatchValue.set(
+              next.entitlements.deltaOrNull!.apply(
+                this.entitlements.valueOrNull!,
+              ),
+            ),
       generatedAt: next.generatedAt.isUnchanged
           ? this.generatedAt
           : next.generatedAt,
@@ -433,6 +448,10 @@ final class EntitlementSnapshotPatch
           : PatchValue.set(before.userId),
       entitlements: this.entitlements.isUnchanged
           ? const PatchValue.unchanged()
+          : this.entitlements.isDelta
+          ? PatchValue.delta(
+              this.entitlements.deltaOrNull!.invert(before.entitlements),
+            )
           : PatchValue.set(before.entitlements),
       generatedAt: this.generatedAt.isUnchanged
           ? const PatchValue.unchanged()
@@ -449,6 +468,11 @@ final class EntitlementSnapshotPatch
       wire['entitlements'] = this.entitlements.valueOrNull
           ?.map((element) => element.toWire())
           .toList();
+    if (this.entitlements.isDelta)
+      wire['entitlements'] =
+          (this.entitlements.deltaOrNull! as ListPatchDelta<Entitlement>)
+              .mapElements((element) => element.toWire())
+              .toWire();
     if (this.generatedAt.isSet)
       wire['generatedAt'] = this.generatedAt.valueOrNull;
     return wire;
@@ -476,7 +500,13 @@ final class EntitlementSnapshotPatch
         : const PatchValue<String>.unchanged();
     final patch_entitlements =
         !zorphyCollectionEquals(previous.entitlements, next.entitlements)
-        ? PatchValue<List<Entitlement>>.set(next.entitlements)
+        ? PatchValue<List<Entitlement>>.delta(
+            ListPatchDelta.diffKeyed(
+              previous.entitlements,
+              next.entitlements,
+              keyOf: (element) => element.principalKey,
+            ),
+          )
         : const PatchValue<List<Entitlement>>.unchanged();
     final patch_generatedAt = previous.generatedAt != next.generatedAt
         ? PatchValue<int>.set(next.generatedAt)
@@ -537,30 +567,70 @@ final class EntitlementSnapshotPatch
         violations,
       );
       entitlementsValue = (() {
-        final entitlementsDecoded = ZorphyPatchWire.listValue<Entitlement>(
-          rawValue,
-          '$prefix/entitlements',
-          violations,
-          (element, elementPath, violations) => (() {
-            final map = ZorphyPatchWire.asObject(
-              element,
-              elementPath,
-              violations,
-            );
-            return map == null
-                ? null
-                : Entitlement.fromWire(map)
-                      .fold<Entitlement?>((decoded) => decoded, (error) {
+        if (rawValue is List) {
+          final decoded = ZorphyPatchWire.listValue<Entitlement>(
+            rawValue,
+            '$prefix/entitlements',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Entitlement.fromWire(map).fold<Entitlement?>(
+                      (decoded) => decoded,
+                      (error) {
                         violations.addAll(
                           ZorphyPatchWire.prefix(error.violations, elementPath),
                         );
                         return null;
-                      });
-          })(),
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<Entitlement>>.set(decoded);
+        }
+        if (rawValue is Map) {
+          final decoded = ZorphyPatchWire.listDelta<Entitlement>(
+            rawValue,
+            '$prefix/entitlements',
+            violations,
+            (element, elementPath, violations) => (() {
+              final map = ZorphyPatchWire.asObject(
+                element,
+                elementPath,
+                violations,
+              );
+              return map == null
+                  ? null
+                  : Entitlement.fromWire(map).fold<Entitlement?>(
+                      (decoded) => decoded,
+                      (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      },
+                    );
+            })(),
+          );
+          return decoded == null
+              ? null
+              : PatchValue<List<Entitlement>>.delta(decoded);
+        }
+        violations.add(
+          FieldViolation(
+            path: '$prefix/entitlements',
+            expected: 'List<Object?> or a list delta',
+            actual: ZorphyPatchWire.describe(rawValue),
+          ),
         );
-        return entitlementsDecoded == null
-            ? null
-            : PatchValue<List<Entitlement>>.set(entitlementsDecoded);
+        return null;
       })();
     }
     PatchValue<int>? generatedAtValue;
@@ -666,7 +736,9 @@ class EntitlementSnapshotWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -689,7 +761,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -705,7 +779,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -721,8 +797,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,
