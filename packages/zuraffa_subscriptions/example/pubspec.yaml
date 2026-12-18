@@ -12,7 +12,7 @@ dependencies:
   material_ui: ^1.13.0
   zuraffa_subscriptions:
     path: ../
-  zuraffa_core: ^8.0.0-dev.37
+  zuraffa_core: ^8.0.0-dev.51
 
 dev_dependencies:
   flutter_test:
