@@ -62,7 +62,7 @@ Future<Object?> subject_u8(String userId) async {
   );
   clock = 10002; // boost.one is inside its grace window.
 
-  final snapshot = (await subs.snapshotFor(userId, context)).unwrapped;
+  final snapshot = (await subs.snapshotFor(userId, context: context)).unwrapped;
   expect(snapshot.id, 'snapshot-$userId');
   expect(snapshot.userId, userId);
   expect(snapshot.generatedAt, clock);

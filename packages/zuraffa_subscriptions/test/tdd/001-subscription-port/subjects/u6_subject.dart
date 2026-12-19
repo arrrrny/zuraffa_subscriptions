@@ -47,7 +47,10 @@ Future<bool> subject_u6(String userId, String productId) async {
     context,
   );
 
-  final entitlements = (await subs.entitlementsFor(userId, context)).unwrapped;
+  final entitlements = (await subs.entitlementsFor(
+    userId,
+    context: context,
+  )).unwrapped;
   expect(
     entitlements.single.state,
     EntitlementState.revoked,
@@ -57,7 +60,10 @@ Future<bool> subject_u6(String userId, String productId) async {
   // Preserved verbatim: past expiry the state is STILL revoked — clock
   // math never re-derives it to grace or expired.
   clock = 9000 + 400 * 24 * 60 * 60 * 1000;
-  final farFuture = (await subs.entitlementsFor(userId, context)).unwrapped;
+  final farFuture = (await subs.entitlementsFor(
+    userId,
+    context: context,
+  )).unwrapped;
   expect(
     farFuture.single.state,
     EntitlementState.revoked,
@@ -65,9 +71,13 @@ Future<bool> subject_u6(String userId, String productId) async {
   );
 
   // The snapshot excludes it from the active product ids.
-  final snapshot = (await subs.snapshotFor(userId, context)).unwrapped;
+  final snapshot = (await subs.snapshotFor(userId, context: context)).unwrapped;
   expect(snapshot.activeProductIds, isEmpty);
 
   // And the gate stays shut.
-  return (await subs.hasEntitlement(userId, productId, context)).unwrapped;
+  return (await subs.hasEntitlement(
+    userId,
+    productId,
+    context: context,
+  )).unwrapped;
 }

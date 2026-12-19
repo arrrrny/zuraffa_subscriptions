@@ -49,7 +49,7 @@ void main() {
       // (spec 001-subscription-port FR-002).
       final entitlements = (await subs.entitlementsFor(
         userId,
-        context,
+        context: context,
       )).valueOrNull;
       expect(entitlements, hasLength(1));
       expect(entitlements!.first.state, EntitlementState.active);
@@ -102,7 +102,7 @@ void main() {
         isA<CancelledFailure>().having((e) => e.code, 'code', 'cancelled'),
       );
       expect(
-        (await subs.entitlementsFor('anyone', context)).valueOrNull,
+        (await subs.entitlementsFor('anyone', context: context)).valueOrNull,
         isEmpty,
       );
     });
@@ -130,7 +130,7 @@ void main() {
       expect(restored, hasLength(1));
       final entitlements = (await subs.entitlementsFor(
         'u-restore',
-        context,
+        context: context,
       )).valueOrNull;
       expect(entitlements!.first.productId, 'pro.monthly');
       expect(entitlements.first.state, EntitlementState.active);
@@ -156,7 +156,7 @@ void main() {
 
       final entitlements = (await subs.entitlementsFor(
         'txn-1',
-        context,
+        context: context,
       )).valueOrNull;
       expect(entitlements!.first.state, EntitlementState.active);
     });
@@ -179,7 +179,7 @@ void main() {
       // 2s past expiry < default 3-day grace.
       final entitlements = (await subs.entitlementsFor(
         'txn-2',
-        context,
+        context: context,
       )).valueOrNull;
       expect(entitlements!.first.state, EntitlementState.gracePeriod);
     });
@@ -204,14 +204,14 @@ void main() {
 
       final entitlements = (await subs.entitlementsFor(
         'txn-pending-future',
-        context,
+        context: context,
       )).valueOrNull;
       expect(entitlements!.single.state, EntitlementState.pending);
       expect(
         (await subs.hasEntitlement(
           'txn-pending-future',
           'pro.monthly',
-          context,
+          context: context,
         )).valueOrNull,
         isFalse,
       );
@@ -231,7 +231,7 @@ void main() {
       await stale.purchase(PurchaseRequest(productId: 'pro.monthly'), context);
       final staleEntitlements = (await stale.entitlementsFor(
         'txn-pending-stale',
-        context,
+        context: context,
         gracePeriod: Duration.zero,
       )).valueOrNull;
       expect(staleEntitlements!.single.state, EntitlementState.pending);
@@ -256,7 +256,7 @@ void main() {
       // derives expired immediately past expiry.
       final entitlements = (await subs.entitlementsFor(
         'txn-3',
-        context,
+        context: context,
         gracePeriod: Duration.zero,
       )).valueOrNull;
       expect(entitlements!.first.state, EntitlementState.expired);
@@ -287,19 +287,23 @@ void main() {
         (await subs.hasEntitlement(
           'u-gate',
           'pro.monthly',
-          context,
+          context: context,
         )).valueOrNull,
         isTrue,
       );
       expect(
-        (await subs.hasEntitlement('u-gate', 'boost.one', context)).valueOrNull,
+        (await subs.hasEntitlement(
+          'u-gate',
+          'boost.one',
+          context: context,
+        )).valueOrNull,
         isFalse,
       );
       expect(
         (await subs.hasEntitlement(
           'nobody',
           'pro.monthly',
-          context,
+          context: context,
         )).valueOrNull,
         isFalse,
       );
@@ -324,7 +328,7 @@ void main() {
 
         final snapshot = (await subs.snapshotFor(
           'txn-snap',
-          context,
+          context: context,
         )).valueOrNull;
         expect(snapshot!.userId, 'txn-snap');
         expect(snapshot.generatedAt, 1_000);
@@ -354,6 +358,11 @@ void main() {
       await module.stop();
       await module.stop();
       expect(module.isStarted, isFalse);
+      expect(
+        () => module.service,
+        throwsStateError,
+        reason: 'ZFA019: stop() disposes the started service',
+      );
     });
   });
 }

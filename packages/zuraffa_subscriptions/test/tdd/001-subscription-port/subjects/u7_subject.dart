@@ -48,7 +48,7 @@ Future<String?> subject_u7() async {
   );
   expect(unavailable, 'product_unavailable');
   expect(
-    (await subs.entitlementsFor('ghost.product', context)).unwrapped,
+    (await subs.entitlementsFor('ghost.product', context: context)).unwrapped,
     isEmpty,
   );
 
@@ -77,7 +77,7 @@ Future<String?> subject_u7() async {
 
   // The typed errors granted nothing.
   expect(
-    (await subs.entitlementsFor('txn-default', context)).unwrapped,
+    (await subs.entitlementsFor('txn-default', context: context)).unwrapped,
     isEmpty,
   );
 
@@ -96,10 +96,17 @@ Future<String?> subject_u7() async {
     context,
   );
   clock = 9000000000000;
-  final pending = (await subs.entitlementsFor('u-7', context)).unwrapped;
+  final pending = (await subs.entitlementsFor(
+    'u-7',
+    context: context,
+  )).unwrapped;
   expect(pending.single.state, EntitlementState.pending);
   expect(
-    (await subs.hasEntitlement('u-7', 'pro.monthly', context)).unwrapped,
+    (await subs.hasEntitlement(
+      'u-7',
+      'pro.monthly',
+      context: context,
+    )).unwrapped,
     isFalse,
   );
   return pending.single.state.name;

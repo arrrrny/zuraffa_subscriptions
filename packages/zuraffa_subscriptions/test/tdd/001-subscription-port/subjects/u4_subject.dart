@@ -55,7 +55,10 @@ Future<Object?> subject_u4(String userId) async {
   final restored = (await subs.restoreFor(userId, context)).unwrapped;
   expect(restored, hasLength(2));
 
-  final entitlements = (await subs.entitlementsFor(userId, context)).unwrapped;
+  final entitlements = (await subs.entitlementsFor(
+    userId,
+    context: context,
+  )).unwrapped;
   expect(entitlements, hasLength(2));
   final byProduct = {for (final e in entitlements) e.productId: e};
   expect(byProduct['pro.monthly']!.state, EntitlementState.active);
