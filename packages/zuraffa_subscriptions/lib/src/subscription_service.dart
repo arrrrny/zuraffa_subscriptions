@@ -23,7 +23,7 @@ export 'domain/store/subscription_store.dart';
 /// final purchase = await subs.purchase(PurchaseRequest(
 ///   productId: 'pro.monthly', appAccountUserId: authUserId), context);
 /// await subs.finishPurchase(purchase.valueOrNull!, context);
-/// final snapshot = await subs.snapshotFor(userId, context);
+/// final snapshot = await subs.snapshotFor(userId, context: context);
 /// final active = snapshot.valueOrNull?.activeProductIds.contains('pro.monthly');
 /// ```
 class SubscriptionService {
@@ -112,10 +112,14 @@ class SubscriptionService {
   /// All entitlements for [userId], with states re-derived against
   /// `now`: expired past `expiresAt`, gracePeriod within a grace window
   /// after expiry, otherwise the stored state.
+  ///
+  /// [context] is named (and last) because the optional [gracePeriod]
+  /// follows the positional argument list: the v8 boundary contract
+  /// (`ZFA006`) requires `ZfaContext` to be the final parameter.
   Future<Result<List<Entitlement>, AppFailure>> entitlementsFor(
-    String userId,
-    ZfaContext context, {
+    String userId, {
     Duration gracePeriod = const Duration(days: 3),
+    required ZfaContext context,
   }) async {
     final abort = context.abortFailure;
     if (abort != null) return Err(abort);
@@ -132,14 +136,14 @@ class SubscriptionService {
   /// for [productId].
   Future<Result<bool, AppFailure>> hasEntitlement(
     String userId,
-    String productId,
-    ZfaContext context, {
+    String productId, {
     Duration gracePeriod = const Duration(days: 3),
+    required ZfaContext context,
   }) async {
     final entitlements = await entitlementsFor(
       userId,
-      context,
       gracePeriod: gracePeriod,
+      context: context,
     );
     return entitlements.map(
       (values) => values.any(
@@ -153,14 +157,14 @@ class SubscriptionService {
 
   /// A full snapshot for [userId] (for gate checks and UI).
   Future<Result<EntitlementSnapshot, AppFailure>> snapshotFor(
-    String userId,
-    ZfaContext context, {
+    String userId, {
     Duration gracePeriod = const Duration(days: 3),
+    required ZfaContext context,
   }) async {
     final entitlements = await entitlementsFor(
       userId,
-      context,
       gracePeriod: gracePeriod,
+      context: context,
     );
     return entitlements.map(
       (values) => EntitlementSnapshot.fromTrusted(

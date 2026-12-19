@@ -15,7 +15,8 @@
 /// final purchase = await subs.purchase(PurchaseRequest(
 ///     productId: 'pro.monthly', appAccountUserId: userId), context);
 /// await subs.finishPurchase(purchase.valueOrNull!, context);
-/// final hasPro = await subs.hasEntitlement(userId, 'pro.monthly', context);
+/// final hasPro = await subs.hasEntitlement(userId, 'pro.monthly',
+///     context: context);
 /// ```
 library;
 

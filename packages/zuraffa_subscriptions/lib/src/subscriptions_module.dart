@@ -17,13 +17,11 @@ import 'subscription_service.dart';
 final class SubscriptionsModule extends ZfaModule {
   /// Creates the module around an injected [store] (defaults to the
   /// scriptable in-memory store) and an injectable clock.
-  SubscriptionsModule({SubscriptionStorePort? store, int Function()? now})
-    : _store = store ?? InMemorySubscriptionStore(),
-      // A field formal (`this._now`) would make the clock parameter private
-      // to this library, so the documented injection point would disappear
-      // from the public constructor.
-      // ignore: prefer_initializing_formals
-      _now = now;
+  ///
+  /// The clock is a field formal, so callers pass it by its public name
+  /// `now` even though the field is private.
+  SubscriptionsModule({SubscriptionStorePort? store, this._now})
+    : _store = store ?? InMemorySubscriptionStore();
 
   final SubscriptionStorePort _store;
   final int Function()? _now;
