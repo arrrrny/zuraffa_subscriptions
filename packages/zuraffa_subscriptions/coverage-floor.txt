@@ -1,0 +1,4 @@
+# Line-coverage floor for this package's lib/ (zci coverage grades only the
+# package's own lib/). Adopted from the ubuntu-latest measurement on
+# 2026-12-19: 90.85% = 139/153 lines. It only ever rises.
+90.8

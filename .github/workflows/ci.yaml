@@ -1,0 +1,106 @@
+name: CI
+
+# The federated workspace's launch CI (ZFA019): the fleet's reusable
+# workflows carry the steps, this caller carries only the wiring. The
+# repository is private and GitHub Actions is billing-blocked, so
+# `scripts/local_ci.sh` runs the same jobs locally; this workflow is the CI
+# record and the single place the gates are named.
+#
+# Every `uses:` is pinned to a commit SHA (a mutable tag would let the
+# action's owner swap the code CI runs without this repository changing a
+# byte) and every job is read-only.
+
+on:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+# Least privilege: the gate reads the checkout and never writes back.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  federated:
+    # The manifest contract (endorsements, family lockstep, kernel-only
+    # platform interface, api goldens, conformance suite) plus
+    # `zci workspace all` across the root workspace and every member.
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-federated-plugin.yml@ba8f16f102faf6d387cc3796a2cd63a01570e3f4 # v1.4.0
+    with:
+      test-concurrency: 2
+
+  mutation:
+    # The changed-only sweep: auto-scope discovers the hand-written sources,
+    # auto-workspace routes each changed file to its own package's test
+    # command, and `mode: diff` is the PR slice (never the whole scope).
+    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@307f82a64a13cbc416cf598f87831ad7ec0a4779 # v0.12.2
+    with:
+      mode: diff
+      auto-scope: true
+      auto-workspace: true
+      min-kill-rate: 100
+
+  proof:
+    name: proof (boundary + blueprint + tdd)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # `zfa tdd verify --branch` diffs the branch against its base, and
+          # the mutation gate diffs against the PR base: both need history.
+          fetch-depth: 0
+
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: stable
+
+      - name: Install zfa
+        run: |
+          dart pub global activate zuraffa_codegen 8.0.0-dev.51
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+
+      - run: dart pub get
+
+      - name: Boundary proof (workspace root)
+        run: zfa proof check
+
+      - name: Boundary proof (every member)
+        run: |
+          set -euo pipefail
+          for dir in packages/*/; do
+            echo "::group::$dir"
+            (cd "$dir" && zfa proof check)
+            echo "::endgroup::"
+          done
+
+      - name: Federated blueprint (ZFA019)
+        run: zfa plugin verify
+
+      - name: TDD evidence
+        run: zfa tdd verify --branch
+
+  coverage:
+    name: suite + line-coverage floor
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: packages/zuraffa_subscriptions
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: stable
+
+      - run: dart pub get
+
+      - name: Suite + line-coverage floor
+        # The floor was adopted from a Linux (ubuntu-latest) measurement and
+        # only ever rises; `zci coverage` exits 3 when the suite itself is
+        # red, so a red suite is never read as a coverage verdict.
+        run: ../../scripts/local_ci.sh coverage --floor-file coverage-floor.txt
