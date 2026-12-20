@@ -49,13 +49,20 @@ Future<Object?> subject_u2(PurchaseRequest purchaserequest) async {
   expect(purchase.transactionId, 'txn-u2');
   expect(purchase.productId, 'pro.monthly');
 
-  final granted = (await subs.entitlementsFor('u-1', context)).unwrapped;
+  final granted = (await subs.entitlementsFor(
+    'u-1',
+    context: context,
+  )).unwrapped;
   expect(granted, hasLength(1), reason: 'the entitlement is the user\'s');
   expect(granted.single.id, 'ent-txn-u2');
   expect(granted.single.state, EntitlementState.active);
   expect(granted.single.expiresAt, 1000 + 30 * 24 * 60 * 60 * 1000);
   expect(
-    (await subs.hasEntitlement('u-1', 'pro.monthly', context)).unwrapped,
+    (await subs.hasEntitlement(
+      'u-1',
+      'pro.monthly',
+      context: context,
+    )).unwrapped,
     isTrue,
   );
 
@@ -70,7 +77,7 @@ Future<Object?> subject_u2(PurchaseRequest purchaserequest) async {
   );
   await subs.purchase(const PurchaseRequest(productId: 'pro.monthly'), context);
   expect(
-    (await subs.entitlementsFor('txn-anon', context)).unwrapped,
+    (await subs.entitlementsFor('txn-anon', context: context)).unwrapped,
     hasLength(1),
   );
 

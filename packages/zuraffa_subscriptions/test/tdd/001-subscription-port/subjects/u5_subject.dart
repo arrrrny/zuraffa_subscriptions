@@ -53,7 +53,7 @@ Future<Object?> subject_u5(String userId) async {
     clock = stamp;
     final entitlements = (await subs.entitlementsFor(
       userId,
-      context,
+      context: context,
     )).unwrapped;
     expect(entitlements, hasLength(1));
     return entitlements.single.state;
@@ -89,7 +89,7 @@ Future<Object?> subject_u5(String userId) async {
   clock = 10000;
   final zeroGrace = (await subs.entitlementsFor(
     userId,
-    context,
+    context: context,
     gracePeriod: Duration.zero,
   )).unwrapped;
   expect(zeroGrace.single.state, EntitlementState.expired);
@@ -108,7 +108,10 @@ Future<Object?> subject_u5(String userId) async {
     context,
   );
   clock = 10000 + 400 * day;
-  final neverExpiring = (await subs.entitlementsFor(userId, context)).unwrapped;
+  final neverExpiring = (await subs.entitlementsFor(
+    userId,
+    context: context,
+  )).unwrapped;
   expect(
     neverExpiring.firstWhere((e) => e.productId == 'boost.one').state,
     EntitlementState.active,

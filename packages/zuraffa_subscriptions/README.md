@@ -24,10 +24,11 @@ if (purchase != null) {
 
 // Gate features on derived entitlement state:
 final hasPro =
-    (await subs.hasEntitlement(userId, 'pro.monthly', context)).valueOrNull ??
+    (await subs.hasEntitlement(userId, 'pro.monthly', context: context))
+        .valueOrNull ??
         false;
 // for UI/telemetry:
-final snapshot = (await subs.snapshotFor(userId, context)).valueOrNull;
+final snapshot = (await subs.snapshotFor(userId, context: context)).valueOrNull;
 ```
 
 ## Design

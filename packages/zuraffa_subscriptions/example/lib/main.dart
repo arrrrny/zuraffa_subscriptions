@@ -113,7 +113,7 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
   }
 
   Future<void> _refreshSnapshot() async {
-    final result = await _subs.snapshotFor(_demoUser, _context);
+    final result = await _subs.snapshotFor(_demoUser, context: _context);
     if (result.isErr) {
       final failure = result.errorOrNull!;
       setState(() => _error = '${failure.code}: ${failure.message}');
@@ -328,7 +328,7 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                   for (final product in const ['pro.monthly', 'pro.yearly'])
                     FutureBuilder<bool>(
                       future: _subs
-                          .hasEntitlement(_demoUser, product, _context)
+                          .hasEntitlement(_demoUser, product, context: _context)
                           .then((result) => result.valueOrNull ?? false),
                       builder: (context, snap) => Text(
                         'hasEntitlement($product): ${snap.data ?? '…'}',

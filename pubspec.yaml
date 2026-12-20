@@ -1,0 +1,14 @@
+name: zuraffa_subscriptions_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+workspace:
+  - packages/zuraffa_subscriptions
+
+dev_dependencies:
+  test: ^1.33.0
+  yaml: ^3.1.0
+  # The reusable federated workflow runs `dart run zuraffa_ci:zci`.
+  zuraffa_ci: ^1.4.0
