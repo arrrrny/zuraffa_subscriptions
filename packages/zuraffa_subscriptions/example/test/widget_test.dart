@@ -48,7 +48,7 @@ void main() {
     expect(find.byKey(const Key('has-pro.monthly')), findsOneWidget);
     expect(
       service
-          .hasEntitlement('demo-user', 'pro.monthly', context)
+          .hasEntitlement('demo-user', 'pro.monthly', context: context)
           .then((result) => result.valueOrNull),
       completion(isTrue),
     );
