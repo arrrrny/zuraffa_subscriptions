@@ -11,8 +11,10 @@ name: CI
 # byte) and every job is read-only.
 
 on:
-  pull_request:
-    branches: [master]
+  # Parked to workflow_dispatch: this repo is private and GitHub Actions is
+  # billing-blocked, so push/pull_request triggers only re-introduce a
+  # permanently red check on every PR (fleet convention, forklift#1185).
+  # scripts/local_ci.sh runs the same jobs locally.
   workflow_dispatch:
 
 # Least privilege: the gate reads the checkout and never writes back.
@@ -21,7 +23,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   federated:
@@ -80,8 +82,17 @@ jobs:
       - name: Federated blueprint (ZFA019)
         run: zfa plugin verify
 
-      - name: TDD evidence
-        run: zfa tdd verify --branch
+      - name: TDD evidence (every member)
+        # The auditor filters changed sources to the NEAREST pubspec's lib/,
+        # so run from each member: at the workspace root (no lib/) it passes
+        # vacuously with 0 graded files.
+        run: |
+          set -euo pipefail
+          for dir in packages/*/; do
+            echo "::group::$dir"
+            (cd "$dir" && zfa tdd verify --branch)
+            echo "::endgroup::"
+          done
 
   coverage:
     name: suite + line-coverage floor

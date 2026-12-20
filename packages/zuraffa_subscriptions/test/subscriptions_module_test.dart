@@ -24,6 +24,12 @@ void main() {
   test('the clock is injected through its public name', () async {
     final module = SubscriptionsModule(now: () => 42);
     expect((await module.start(context)).isOk, isTrue);
+
+    // Observe a clock-derived value: the snapshot stamps generatedAt from
+    // the service's clock, so this fails if start() stops forwarding _now.
+    final snapshot = await module.service.snapshotFor('u-1', context: context);
+    expect(snapshot.valueOrNull!.generatedAt, 42);
+
     await module.stop();
   });
 }

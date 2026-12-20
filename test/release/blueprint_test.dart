@@ -113,6 +113,9 @@ void main() {
     final api = File('packages/zuraffa_subscriptions/api.txt');
     expect(api.existsSync(), isTrue, reason: 'the api golden is committed');
     final lines = api.readAsLinesSync();
+    final source = File(
+      'packages/zuraffa_subscriptions/lib/src/subscription_service.dart',
+    ).readAsStringSync();
     for (final member in ['entitlementsFor', 'hasEntitlement', 'snapshotFor']) {
       final line = lines.firstWhere(
         (line) => line.contains('$member (method:'),
@@ -122,7 +125,26 @@ void main() {
       expect(
         line,
         contains('required ZfaContext context'),
-        reason: 'ZFA006: $member takes ZfaContext as its final parameter',
+        reason: 'ZFA006: $member takes ZfaContext in its named list',
+      );
+      // The api summary renders required named parameters before optional
+      // ones, so it cannot prove SOURCE order (gracePeriod is declared
+      // first). Pin the source signature's named tail instead.
+      final signature = RegExp(
+        '>>\\s*$member\\([\\s\\S]*?\\{([\\s\\S]*?)\\}\\s*\\)',
+      ).firstMatch(source);
+      expect(
+        signature,
+        isNotNull,
+        reason: '$member has a named-parameter list in the source',
+      );
+      final named = signature!.group(1)!.trimRight();
+      expect(
+        named.endsWith('required ZfaContext context,'),
+        isTrue,
+        reason:
+            'ZFA006: $member declares ZfaContext as its final parameter; '
+            'named tail was: $named',
       );
     }
   });
