@@ -958,7 +958,11 @@ abstract final class EntitlementSnapshotFields {
 
 /// The reflection-free descriptor for [EntitlementSnapshot] (issue #251).
 final class _EntitlementSnapshotDescriptor
-    implements ZorphySingleKeyDescriptor<EntitlementSnapshot> {
+    implements
+        ZorphySingleKeyDescriptor<EntitlementSnapshot>,
+        ZorphyPatchWireDecodable<EntitlementSnapshot>,
+        ZorphyKeyMapDigestible<EntitlementSnapshot>,
+        ZorphySingleKeyDigestible<EntitlementSnapshot> {
   const _EntitlementSnapshotDescriptor._();
 
   String get typeName {
@@ -1009,6 +1013,13 @@ final class _EntitlementSnapshotDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(EntitlementSnapshot entity, String field) {
@@ -1094,6 +1105,30 @@ final class _EntitlementSnapshotDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return EntitlementSnapshot.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<EntitlementSnapshot>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return EntitlementSnapshotPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<EntitlementSnapshot>>>(
+          (value) => BoundaryOk<ZorphyPatch<EntitlementSnapshot>>(value),
+          (error) => BoundaryErr<ZorphyPatch<EntitlementSnapshot>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(EntitlementSnapshot entity) {
