@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  mutation-scope.xml — the manifest-driven mutation scope for
+  arrrrny/zuraffa_subscriptions (a pub workspace; the package under test is
+  packages/zuraffa_subscriptions).
+
+  Lists every hand-written source under the package's lib/src/ so the reusable
+  mutation gate sweeps exactly the declared surface in diff mode at a 100% kill
+  rate. Paths are repo-root-relative, matching the existing mutation-test.xml
+  convention. The test command runs with the package member as its working
+  directory, so the suite that kills the mutants is the package's own.
+
+  GENERATED FILES ARE EXCLUDED BY DECLARATION and never listed:
+    *.g.dart, *.zorphy.dart, *.g.theme.dart
+  They are emitter output (build_runner / zorphy), regenerated, never mutation
+  targets. The inventory test enforces this: the manifest may not list a
+  generated file, and every hand-written lib/src file must appear here or in
+  mutation-sweep-backlog.txt, never neither and never both.
+
+  Local whole-scope sweep: run the mutation gate (a dev dependency, already
+  present) against this manifest with a 100% kill-rate floor, writing the
+  report to a mutation-out directory. Do not run a full local sweep without the
+  engine's explicit allow-local-full override (issue rule 6); the gate runs the
+  PR slice (diff mode) in CI via .github/workflows/mutation.yml.
+-->
+<mutations version="1.2">
+  <files>
+    <file>packages/zuraffa_subscriptions/lib/src/data/store/in_memory_subscription_store.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/entities/entitlement/entitlement.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/entities/entitlement_snapshot/entitlement_snapshot.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/entities/enums/entitlement_state.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/entities/enums/index.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/entities/enums/purchase_state.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/entities/product/product.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/entities/purchase/purchase.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/domain/store/subscription_store.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/subscription_service.dart</file>
+    <file>packages/zuraffa_subscriptions/lib/src/subscriptions_module.dart</file>
+  </files>
+  <commands>
+    <command group="test" expected-return="0" working-directory="packages/zuraffa_subscriptions">dart test -j 2</command>
+  </commands>
+  <threshold failure="100">
+    <rating over="99" name="A"/>
+  </threshold>
+</mutations>
