@@ -4,6 +4,8 @@ pubspec.lock
 *.iml
 .DS_Store
 build/
+# coverage reports (dart test --coverage=coverage, zci coverage --lcov)
+coverage/
 .zfa/
 .zfa.json
 worktrees/
