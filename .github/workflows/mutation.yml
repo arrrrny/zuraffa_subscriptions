@@ -1,0 +1,47 @@
+name: mutation
+
+# Manifest-driven mutation gate (issue #18): sweeps the declared
+# mutation-scope.xml surface in diff mode at a 100% kill rate, and runs the
+# inventory test that enforces 100% accounting of the package's hand-written
+# lib/src sources. This repository is public, so these checks run on PRs/pushes
+# and feed the merge gate.
+#
+# auto-scope is false on purpose: the gate sweeps exactly the files declared in
+# mutation-scope.xml (the issue's scope), not a discovery. ci.yaml carries a
+# pre-existing auto-scope mutation job; that job is untouched here (out of
+# scope per the brief's blast-radius rule) — this workflow is the
+# manifest-driven one the issue asked for.
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    name: mutation-scope inventory (100% accounting)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: stable
+      - run: dart pub get
+      - name: Every hand-written lib/src source is swept or declared
+        run: dart test -j 2 test/mutation_scope_inventory_test.dart
+
+  mutation:
+    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@307f82a64a13cbc416cf598f87831ad7ec0a4779 # v0.12.2
+    with:
+      mode: diff
+      auto-scope: false
+      scope: mutation-scope.xml
+      min-kill-rate: 100
