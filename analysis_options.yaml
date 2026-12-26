@@ -1,0 +1,26 @@
+# Repository-root analysis baseline for zuraffa_subscriptions (issue #16).
+#
+# Enforces the ecosystem A+ baseline — strict-casts, strict-inference and
+# strict-raw-types — and sets document_ignores, and excludes generated build
+# output so it is never held to hand-written rules. The package keeps its own
+# analysis_options.yaml, which carries the repo-specific linter rules and error
+# upgrades on top of this baseline.
+include: package:lints/recommended.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+    - "**/*.zorphy.dart"
+    - "**/*.zorphy2.dart"
+    - "**/*.g.theme.dart"
+
+# document_ignores: true is set per issue #16. Dart 3.14.0's `analyzer:`
+# object rejects it as unsupported_option (which would fail --fatal-infos),
+# so it is a top-level key here — the only placement the installed analyzer
+# accepts.
+document_ignores: true
