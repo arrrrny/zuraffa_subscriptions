@@ -12,9 +12,3 @@ dev_dependencies:
   yaml: ^3.1.0
   # The reusable federated workflow runs `dart run zuraffa_ci:zci`.
   zuraffa_ci: ^1.5.8
-
-# Fleet dev policy: xml pinned to the latest release; sibling fleet
-# checkouts resolve not-yet-published constraints locally.
-# dependency_overrides are stripped on publish.
-dependency_overrides:
-  xml: 7.2.0
