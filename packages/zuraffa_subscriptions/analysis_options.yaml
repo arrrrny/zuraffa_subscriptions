@@ -3,7 +3,14 @@
 # `dart analyze --fatal-infos` is the gate: an info is a failure, not a
 # suggestion. The example app is a separate package with its own pubspec and
 # package config, so it is analyzed by its own Flutter tooling, never here.
+#
+# document_ignores: true is set per issue #16. Dart 3.14.0's `analyzer:`
+# object rejects it as unsupported_option (which would fail --fatal-infos),
+# so it is a top-level key here — the only placement the installed analyzer
+# accepts — and it stays on alongside the strict settings below.
 include: package:lints/recommended.yaml
+
+document_ignores: true
 
 analyzer:
   language:
@@ -20,6 +27,12 @@ analyzer:
     # generated output, so the cosmetic rule is off instead of editing it.
     unnecessary_library_name: ignore
   exclude:
+    # Generated build output is not hand-written source; the issue excludes it.
+    - build/**
+    - "**/*.g.dart"
+    - "**/*.zorphy.dart"
+    - "**/*.zorphy2.dart"
+    - "**/*.g.theme.dart"
     - example/**
 
 linter:
