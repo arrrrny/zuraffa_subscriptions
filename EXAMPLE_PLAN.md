@@ -74,12 +74,12 @@ flutter test --concurrency=2 test/widget_test.dart test/example_verification_tes
 
 | ID | Package / Barrel | Feature Area | Public Surface | Core Assertions | Status |
 | -- | ---------------- | ------------ | -------------- | --------------- | ------ |
-| REQ-01 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | Catalog loading, `Product` archetype & store port seam | `Product`, `InMemorySubscriptionStore`, `SubscriptionStorePort` (+ `Product` companions) | Unknown IDs absent; `Product` wire round-trip, patch, mock & equality | PENDING |
-| REQ-02 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | Purchase lifecycle, `Purchase` archetype & `PurchaseState` | `PurchaseRequest`, `StorePurchase`, `Purchase`, `PurchaseState` (+ `Purchase` companions) | Pending → purchased/finished/restored transitions across every `PurchaseState` | PENDING |
-| REQ-03 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | Entitlement derivation, `EntitlementState` & snapshot extension | `Entitlement`, `EntitlementState`, `EntitlementSnapshot`, `EntitlementSnapshotActive` (+ companions) | Every `EntitlementState` handled; `EntitlementSnapshotActive` accurately reports active entitlements | PENDING |
-| REQ-04 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | `SubscriptionService` full end-to-end flow | `SubscriptionService` | Catalog → purchase → finish → entitlements → restore matches `widget_test.dart` + edge cases | PENDING |
-| REQ-05 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | `SubscriptionsModule` lifecycle & custom port injection | `SubscriptionsModule` | Start/stop lifecycle with injected `SubscriptionStorePort` (no service locator) | PENDING |
-| REQ-06 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | Typed `SubscriptionException` & error banner audit | `SubscriptionException` | `setNextError` surfaces verbatim in banner and never leaks raw exceptions | PENDING |
+| REQ-01 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | Catalog loading, `Product` archetype & store port seam | `Product`, `InMemorySubscriptionStore`, `SubscriptionStorePort` (+ `Product` companions) | Unknown IDs absent; `Product` wire round-trip, patch, mock & equality | PASS |
+| REQ-02 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | Purchase lifecycle, `Purchase` archetype & `PurchaseState` | `PurchaseRequest`, `StorePurchase`, `Purchase`, `PurchaseState` (+ `Purchase` companions) | Pending → purchased/finished/restored transitions across every `PurchaseState` | PASS |
+| REQ-03 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | Entitlement derivation, `EntitlementState` & snapshot extension | `Entitlement`, `EntitlementState`, `EntitlementSnapshot`, `EntitlementSnapshotActive` (+ companions) | Every `EntitlementState` handled; `EntitlementSnapshotActive` accurately reports active entitlements | PASS |
+| REQ-04 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | `SubscriptionService` full end-to-end flow | `SubscriptionService` | Catalog → purchase → finish → entitlements → restore matches `widget_test.dart` + edge cases | PASS |
+| REQ-05 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | `SubscriptionsModule` lifecycle & custom port injection | `SubscriptionsModule` | Start/stop lifecycle with injected `SubscriptionStorePort` (no service locator) | PASS |
+| REQ-06 | `zuraffa_subscriptions` / `zuraffa_subscriptions.dart` | Typed `SubscriptionException` & error banner audit | `SubscriptionException` | `setNextError` surfaces verbatim in banner and never leaks raw exceptions | PASS |
 
 ### REQ-01: Catalog Loading, `Product` Archetype & `SubscriptionStorePort` Seam
 
