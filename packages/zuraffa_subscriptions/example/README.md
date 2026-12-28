@@ -1,34 +1,31 @@
-# zuraffa_subscriptions example
+# zuraffa_subscriptions Example
 
-A fully working subscriptions demo on **android, ios and macos**: browse
-the catalog, purchase, finish the store transaction, and watch the
-entitlement land in the snapshot.
+Pub.dev-compliant, offline, self-verifying Flutter example for
+`zuraffa_subscriptions` covering **14 / 14** primary symbols and all **24**
+Zorphy companion surfaces (`Entitlement`, `EntitlementSnapshot`, `Product`,
+`Purchase`).
 
-| Plugin operation | Where in the app |
-| --- | --- |
-| `products(productIds)` | the Catalog card (unknown ids are absent — `missing.product` is requested and never shown) |
-| `purchase(PurchaseRequest)` | the per-product purchase button (`appAccountUserId` = demo user) |
-| `finishPurchase(purchase)` | the pending-purchases card (acknowledges the store transaction) |
-| `restoreFor(userId)` | the restoreFor button |
-| `entitlementsFor` / `hasEntitlement` / `snapshotFor` | the Entitlements card (snapshot + per-product checks) |
-| `SubscriptionException` | surfaced verbatim in the error banner ("simulate store error" uses `setNextError`) |
+## Run & Verify
 
-The `InMemorySubscriptionStore` seeded with the demo catalog is the
-template's simulator seam — the same API runs against the real store
-adapters by passing a different `SubscriptionStorePort`.
-
-## Run
-
-```sh
+```bash
+cd packages/zuraffa_subscriptions/example
 flutter pub get
-flutter run            # pick an android / ios / macos device
+dart format --output=none --set-exit-if-changed .
+flutter analyze --fatal-infos
+flutter test --concurrency=2 test/widget_test.dart test/example_verification_test.dart
 ```
 
-The widget test drives the complete flow (catalog → purchase → finish →
-entitlement → restore) as executable documentation.
+## Feature × Public Surface × Assertion Matrix
 
-This example follows the general zuraffa plugin-example contract —
-`~/Developer/zuraffa/templates/plugin-example/TEMPLATE.md` (scaffold,
-real-driver-first composition root, simulator switch, one panel per
-operation, verbatim error banner, full-flow widget test, verification
-checklist).
+| ID | Feature Area | Public Surface | Core Assertions | Status |
+| -- | ------------ | -------------- | --------------- | ------ |
+| REQ-01 | Catalog & store port seam | `Product`, `InMemorySubscriptionStore`, `SubscriptionStorePort` (+ companions) | Unknown IDs absent, empty query returns empty, wire/copyWith/Patch/MockData/Lenses round-trip | PASS |
+| REQ-02 | Purchase lifecycle & `PurchaseState` | `PurchaseRequest`, `StorePurchase`, `Purchase`, `PurchaseState` (+ companions) | Exhaustive switch over all 7 states, idempotent `finishPurchase`, nullable clear & Patch/MockData/Lenses | PASS |
+| REQ-03 | Entitlements & `EntitlementSnapshotActive` | `Entitlement`, `EntitlementState`, `EntitlementSnapshot`, `EntitlementSnapshotActive` (+ companions) | Exhaustive switch over all 6 states, `activeProductIds` filters active/grace only, wire/Patch/MockData/Lenses | PASS |
+| REQ-04 | `SubscriptionService` end-to-end | `SubscriptionService` | Catalog → purchase → finish → snapshot → user isolation → post-expiry check | PASS |
+| REQ-05 | `SubscriptionsModule` lifecycle | `SubscriptionsModule` | Injected port, `service` guard before start, idempotent `stop()`, restart | PASS |
+| REQ-06 | Typed `SubscriptionException` | `SubscriptionException` | `toAppFailure()` mapping across all factories, one-shot `setNextError` clears on retry | PASS |
+
+## Known Gaps & Workarounds
+
+None.
