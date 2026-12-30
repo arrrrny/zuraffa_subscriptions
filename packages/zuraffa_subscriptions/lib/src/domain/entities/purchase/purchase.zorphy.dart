@@ -270,7 +270,7 @@ abstract interface class PurchaseCopyWith {
     String? productId,
     PurchaseState? state,
     int? purchasedAt,
-    int? expiresAt,
+    Object? expiresAt = _sentinel,
     String? userId,
   });
 }
