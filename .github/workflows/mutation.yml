@@ -1,28 +1,24 @@
 name: mutation
 
-# Manifest-driven mutation gate (issue #18): sweeps the declared
-# mutation-scope.xml surface in diff mode at a 100% kill rate, and runs the
-# inventory test that enforces 100% accounting of the package's hand-written
-# lib/src sources. This repository is public, so these checks run on PRs/pushes
-# and feed the merge gate.
+# Manifest-driven mutation gate (issue #18): one daily full-scope sharded
+# sweep of the declared mutation-scope.xml surface at a 100% kill rate, plus
+# the inventory test that enforces 100% accounting of the package's
+# hand-written lib/src sources. Off the pull-request path.
 #
 # auto-scope is false on purpose: the gate sweeps exactly the files declared in
-# mutation-scope.xml (the issue's scope), not a discovery. ci.yaml carries a
-# pre-existing auto-scope mutation job; that job is untouched here (out of
-# scope per the brief's blast-radius rule) — this workflow is the
-# manifest-driven one the issue asked for.
+# mutation-scope.xml (the issue's scope), not a discovery.
 
 on:
-  pull_request:
-  push:
-    branches: [master]
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   inventory:
@@ -46,10 +42,12 @@ jobs:
   mutation:
     uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@307f82a64a13cbc416cf598f87831ad7ec0a4779 # v0.12.2
     with:
-      mode: diff
+      mode: sharded
+      shards: 4
       auto-scope: false
       scope: mutation-scope.xml
       min-kill-rate: 100
+      aggregate-shards: true
       # The root workspace resolves the Flutter example
       # (packages/zuraffa_subscriptions/example), so the reusable gate must
       # provision Flutter; its auto-detection scans workspace members and

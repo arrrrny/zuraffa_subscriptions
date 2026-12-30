@@ -86,8 +86,9 @@ void main() {
       ),
       reason: 'the federated gate is a SHA-pinned reusable-workflow call',
     );
+    final mutation = File('.github/workflows/mutation.yml').readAsStringSync();
     expect(
-      text,
+      mutation,
       matches(
         RegExp(
           r'arrrrny/zuraffa_mutation_gate/\.github/workflows/'
@@ -96,9 +97,8 @@ void main() {
       ),
       reason: 'the mutation gate is a SHA-pinned reusable-workflow call',
     );
-    expect(text, contains('auto-scope: true'));
-    expect(text, contains('auto-workspace: true'));
-    expect(text, contains('mode: diff'), reason: 'changed-only sweep');
+    expect(mutation, contains('mode: sharded'));
+    expect(mutation, contains('scope: mutation-scope.xml'));
     expect(text, contains('zfa proof check'));
     expect(text, contains('zfa tdd verify --branch'));
     expect(text, contains('permissions:\n  contents: read'));

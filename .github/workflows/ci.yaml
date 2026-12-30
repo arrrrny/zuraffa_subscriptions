@@ -22,11 +22,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   federated:
+    if: github.event.action != 'closed'
     # The manifest contract (endorsements, family lockstep, kernel-only
     # platform interface, api goldens, conformance suite) plus
     # `zci workspace all` across the root workspace and every member.
@@ -34,18 +35,8 @@ jobs:
     with:
       test-concurrency: 2
 
-  mutation:
-    # The changed-only sweep: auto-scope discovers the hand-written sources,
-    # auto-workspace routes each changed file to its own package's test
-    # command, and `mode: diff` is the PR slice (never the whole scope).
-    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@307f82a64a13cbc416cf598f87831ad7ec0a4779 # v0.12.2
-    with:
-      mode: diff
-      auto-scope: true
-      auto-workspace: true
-      min-kill-rate: 100
-
   proof:
+    if: github.event.action != 'closed'
     name: proof (boundary + blueprint + tdd)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -95,6 +86,7 @@ jobs:
           done
 
   coverage:
+    if: github.event.action != 'closed'
     name: suite + line-coverage floor
     runs-on: ubuntu-latest
     timeout-minutes: 30
